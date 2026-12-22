@@ -24,16 +24,16 @@ const links = [
   </div>
 </header>
 <style>
-.site-header{position:absolute;z-index:40;inset:0 0 auto;color:white;border-bottom:1px solid rgba(255,255,255,.22)}
-.site-header__inner{min-height:var(--header-height);display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.wordmark{display:grid;gap:.28rem;flex-shrink:0}
+.site-header{position:absolute;z-index:40;top:2.65rem;right:0;left:0;color:white;border-bottom:1px solid rgba(255,255,255,.24)}
+.site-header__inner{min-height:var(--header-height);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
+.wordmark{display:grid;gap:.28rem;justify-self:start;flex-shrink:0}
 .wordmark__main{font-family:var(--font-display);font-size:1.28rem;font-weight:800;letter-spacing:.055em;line-height:1}
 .wordmark__main span{font-weight:500}.wordmark__main i{color:var(--color-accent);font-style:normal}
-.wordmark__sub{color:rgba(255,255,255,.78);font-size:.47rem;letter-spacing:.16em}
-.desktop-nav{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.4rem);margin-left:auto}
-.desktop-nav a{color:rgba(255,255,255,.92);font-size:.68rem;font-weight:700;letter-spacing:.025em;transition:color .2s ease}
+.wordmark__sub{color:rgba(255,255,255,.84);font-size:.47rem;letter-spacing:.16em}
+.desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(1rem,2.4vw,2.4rem)}
+.desktop-nav a{color:rgba(255,255,255,.96);font-size:.68rem;font-weight:700;letter-spacing:.025em;transition:color .2s ease}
 .desktop-nav a:hover{color:var(--color-accent)}
-.site-header__actions{display:flex;align-items:center;gap:1rem}
-@media(max-width:900px){.site-header__inner{gap:1rem}.desktop-nav{gap:1rem}.desktop-nav a{font-size:.62rem}}
-@media(max-width:760px){.site-header__inner{min-height:4.25rem}.desktop-nav,.site-header__actions>:global(.button){display:none}}
+.site-header__actions{display:flex;align-items:center;justify-content:flex-end;gap:1rem}
+@media(max-width:900px){.site-header__inner{grid-template-columns:auto 1fr;gap:1rem}.desktop-nav{justify-content:flex-end;gap:1rem}.desktop-nav a{font-size:.62rem}}
+@media(max-width:760px){.site-header{top:2.65rem}.site-header__inner{min-height:4.25rem;grid-template-columns:1fr auto}.desktop-nav,.site-header__actions>:global(.button){display:none}}
 </style>
