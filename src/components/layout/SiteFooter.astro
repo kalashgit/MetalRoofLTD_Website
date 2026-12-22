@@ -3,8 +3,8 @@ const year = 2026;
 ---
 <footer class="site-footer">
   <div class="container">
+    <div class="site-footer__brand"><a class="site-footer__wordmark" href="/">METAL<span>ROOF</span><i>.</i></a><p>Architectural metal roofing<br />and cladding.</p></div>
     <div class="site-footer__top">
-      <div class="site-footer__brand"><a class="site-footer__wordmark" href="/">METAL<span>ROOF</span><i>.</i></a><p>Architectural metal roofing<br />and cladding.</p></div>
       <div><h2>Services</h2><ul><li><a href="/materials/#zinc">Zinc</a></li><li><a href="/materials/#copper">Copper</a></li><li><a href="/materials/#aluminium">Aluminium</a></li><li><a href="/materials/#stainless-steel">Stainless steel</a></li><li><a href="/materials/#systems">Metal systems</a></li></ul></div>
       <div><h2>Service Areas</h2><ul><li><a href="/service-areas/kent/">Kent</a></li><li><a href="/service-areas/sussex/">Sussex</a></li><li><a href="/service-areas/surrey/">Surrey</a></li><li><a href="/service-areas/london/">London</a></li><li><a href="/service-areas/">All service areas</a></li></ul></div>
       <div><h2>Direct Contact</h2><ul><li><a href="tel:+441227711860">01227 711860</a></li><li><a href="tel:+447773363105">07773 363105</a></li><li><a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a></li><li class="site-footer__address">Unit F &amp; G, Goose Farm,<br />Shalloak Road, Broad Oak,<br />Canterbury, Kent, CT2 0PR</li></ul></div>
@@ -14,7 +14,7 @@ const year = 2026;
 </footer>
 <style>
 .site-footer{padding:5rem 0 1.5rem;background:var(--color-graphite);color:var(--color-paper)}
-.site-footer__top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:3rem;padding-bottom:4rem}
+.site-footer__brand{margin-bottom:3rem}.site-footer__top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem;padding-bottom:4rem}
 .site-footer__wordmark{font-size:1.5rem;font-weight:800;letter-spacing:.08em}.site-footer__wordmark span{font-weight:450}.site-footer__wordmark i{color:var(--color-accent);font-style:normal}
 .site-footer__brand p{color:#c7c7c7;font-family:var(--font-display);font-size:1.25rem;line-height:1.25}
 .site-footer h2{margin:0 0 1.25rem;color:var(--color-accent);font-size:.62rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
@@ -23,6 +23,6 @@ const year = 2026;
 .site-footer__address{color:#c7c7c7;line-height:1.6}
 .site-footer__bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.2);color:#c7c7c7;font-size:.62rem;line-height:1.65}.site-footer__bottom>span:first-child{max-width:70%}
 .site-footer__legal{display:flex;gap:1.5rem}.site-footer__legal a{color:#fff}
-@media(max-width:760px){.site-footer__top{grid-template-columns:1fr 1fr;gap:2.5rem 1.5rem}.site-footer__brand{grid-column:1/-1}.site-footer__bottom{flex-direction:column}}
-@media(max-width:420px){.site-footer__top{grid-template-columns:1fr}.site-footer__brand{grid-column:auto}.site-footer__legal{flex-direction:column;gap:.5rem}}
+@media(max-width:760px){.site-footer__top{grid-template-columns:1fr 1fr;gap:2.5rem 1.5rem}.site-footer__bottom{flex-direction:column}}
+@media(max-width:420px){.site-footer__top{grid-template-columns:1fr}.site-footer__legal{flex-direction:column;gap:.5rem}}
 </style>
