@@ -1,8 +1,102 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+const imageBase = "https://raw.githubusercontent.com/kalashgit/MetalRoofLTD_Website/83fe05dec733681ec5e412f08685676e0d5bd990/";
+const projects = [
+  {
+    image: imageBase + "1323C956-D6FA-401C-AAC9-9B6317AD2D62.jpeg",
+    alt: "Standing-seam metal roof continuing into matching vertical cladding",
+    title: "Standing seam & cladding",
+    detail: "Roof plane · Vertical façade",
+    className: "project-card--wide",
+  },
+  {
+    image: imageBase + "406AB94B-273B-4631-B5C0-72647DB47E45.jpeg",
+    alt: "Curved standing-seam metal roof",
+    title: "Curved standing seam",
+    detail: "Curved roof form · Metal roofing",
+    className: "",
+  },
+  {
+    image: imageBase + "CBFA7B42-AB98-41BD-B4B4-879658F1EFF3.jpeg",
+    alt: "Contemporary residence with flat-panel metal cladding",
+    title: "Metal-clad residence",
+    detail: "Flat-panel system · Residential",
+    className: "",
+  },
+  {
+    image: imageBase + "6DC1835A-3577-409D-ACCC-3F7D7D679AC5.jpeg",
+    alt: "Standing-seam metal cladding meeting masonry and glazing",
+    title: "Roof & façade junction",
+    detail: "Metal detailing · Masonry · Glazing",
+    className: "project-card--wide",
+  },
+];
 ---
-<BaseLayout title="Projects | Metal Roof Ltd" description="Explore architectural metal roofing and cladding projects by Metal Roof Ltd.">
-<section class="page-hero"><div class="container"><p class="eyebrow">Portfolio / 01</p><h1 class="display-heading">Selected<br /><em>projects.</em></h1><p>Project photography and technical case studies are being organised against verified company records.</p></div></section>
-<section class="page-note"><div class="container"><p class="eyebrow">Portfolio development</p><h2 class="display-heading">Material, form<br />and precision.</h2><p>The portfolio will present confirmed project locations, materials, systems and completion dates. Project imagery will be matched to its source before publication.</p></div></section>
+<BaseLayout title="Projects | Metal Roof Ltd" description="A selection of architectural metal roofing and cladding photography from Metal Roof Ltd.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Portfolio / 01</p>
+      <h1 class="display-heading">Selected<br /><em>projects.</em></h1>
+      <p>Architectural metalwork, seen in context. Explore a selection of roofing and cladding imagery.</p>
+    </div>
+  </section>
+  <section class="portfolio section-pad">
+    <div class="container">
+      <div class="portfolio__intro">
+        <p class="eyebrow">Project imagery</p>
+        <p>These images are presented as visual references. Project locations, dates and detailed specifications have not been published because they have not yet been verified.</p>
+      </div>
+      <div class="portfolio__grid">
+        {projects.map((project, index) => (
+          <figure class:list={["project-card", project.className]}>
+            <div class="project-card__image-wrap">
+              <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+              <span class="project-card__index">0{index + 1}</span>
+            </div>
+            <figcaption>
+              <div><h2>{project.title}</h2><p>{project.detail}</p></div>
+              <span aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="portfolio-cta">
+    <div class="container portfolio-cta__inner">
+      <div><p class="eyebrow">Your project</p><h2 class="display-heading">Let's discuss<br /><em>what you're planning.</em></h2></div>
+      <a href="/request-a-quote/" class="portfolio-cta__link">Request a project quote <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </BaseLayout>
-<style>.page-hero{padding:13rem 0 7rem;background:#252c2d;color:#f5f3ee}.page-hero h1{margin:2rem 0;font-size:clamp(4rem,10vw,9rem)}.page-hero h1 em{color:#b8b2a5}.page-hero p:last-child{max-width:34rem;color:#c4c6bf;line-height:1.7}.page-note{padding:7rem 0}.page-note h2{margin:2rem 0;font-size:clamp(3rem,7vw,6rem)}.page-note p:last-child{max-width:38rem;color:#686c67;line-height:1.8}</style>
+<style>
+.page-hero{padding:13rem 0 7rem;background:#252c2d;color:#f5f3ee}
+.page-hero h1{margin:2rem 0;font-size:clamp(4rem,10vw,9rem)}
+.page-hero h1 em{color:#b8b2a5}
+.page-hero p:last-child{max-width:34rem;color:#c4c6bf;line-height:1.7}
+.portfolio{background:var(--color-paper)}
+.portfolio__intro{display:flex;justify-content:space-between;align-items:start;gap:3rem;margin-bottom:3rem}
+.portfolio__intro .eyebrow{color:#807968}
+.portfolio__intro>p:last-child{max-width:33rem;margin:0;color:#686c67;font-size:.92rem;line-height:1.8}
+.portfolio__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem 1.5rem}
+.project-card{min-width:0;margin:0}
+.project-card--wide{grid-column:span 2}
+.project-card__image-wrap{position:relative;overflow:hidden;background:#d8d6cf;aspect-ratio:1.18}
+.project-card:not(.project-card--wide) .project-card__image-wrap{aspect-ratio:.9}
+.project-card__image-wrap img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.project-card--wide .project-card__image-wrap img{object-position:center 48%}
+.project-card:hover .project-card__image-wrap img{transform:scale(1.035)}
+.project-card__index{position:absolute;top:1rem;left:1rem;padding:.45rem .6rem;background:rgba(24,29,29,.78);color:white;font-size:.58rem;letter-spacing:.12em}
+.project-card figcaption{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1.1rem 0 0;border-top:1px solid var(--color-line)}
+.project-card figcaption h2{margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,2.4vw,2.3rem);font-weight:400}
+.project-card figcaption p{margin:.45rem 0 0;color:#777970;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase}
+.project-card figcaption>span{padding-top:.3rem;font-size:1.1rem}
+.portfolio-cta{padding:6rem 0;background:#777e79;color:#fff}
+.portfolio-cta__inner{display:flex;align-items:end;justify-content:space-between;gap:3rem}
+.portfolio-cta h2{margin:1.5rem 0 0;font-size:clamp(3rem,6vw,6rem)}
+.portfolio-cta h2 em{color:#d5d2c8}
+.portfolio-cta__link{display:inline-flex;gap:1.5rem;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.55);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:760px){.portfolio__intro,.portfolio-cta__inner{flex-direction:column;align-items:flex-start;gap:1.5rem}.portfolio__grid{gap:2.5rem 1rem}.project-card--wide{grid-column:span 2}.project-card:not(.project-card--wide) .project-card__image-wrap{aspect-ratio:.72}.project-card figcaption h2{font-size:1.35rem}.project-card figcaption p{font-size:.55rem}}
+@media(max-width:480px){.portfolio__grid{grid-template-columns:1fr}.project-card--wide{grid-column:auto}.project-card:not(.project-card--wide) .project-card__image-wrap{aspect-ratio:1.1}.project-card--wide .project-card__image-wrap{aspect-ratio:1.1}}
+@media(prefers-reduced-motion:reduce){.project-card__image-wrap img{transition:none}}
+</style>
