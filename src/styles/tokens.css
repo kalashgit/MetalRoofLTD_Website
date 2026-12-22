@@ -1,0 +1,18 @@
+ :root {
+  color-scheme: light;
+  --color-ink: #171a1b;
+  --color-iron: #303638;
+  --color-zinc: #777e7a;
+  --color-stone: #b7b0a3;
+  --color-limestone: #e9e6df;
+  --color-paper: #f5f3ee;
+  --color-white: #fffefa;
+  --color-line: rgba(23, 26, 27, .15);
+  --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  --page-gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --content-width: 90rem;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --motion-fast: 180ms;
+  --motion-base: 420ms;
+}
