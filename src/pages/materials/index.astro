@@ -1,9 +1,206 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const materials = [{id:"zinc",name:"Zinc",copy:"A versatile architectural metal used in roofing and facade applications."},{id:"copper",name:"Copper",copy:"A distinctive roofing and cladding material with a changing natural finish."},{id:"aluminium",name:"Aluminium",copy:"A lightweight metal available in a range of architectural finishes and systems."},{id:"stainless-steel",name:"Stainless steel",copy:"A durable metal option for carefully detailed roofing and cladding applications."},{id:"cladding",name:"Metal cladding",copy:"Metal facade systems that connect the roof, wall and architectural envelope."}];
+
+const materials = [
+  {
+    number: "01",
+    id: "zinc",
+    name: "Zinc",
+    description: "A versatile architectural metal used across roof and façade applications. Its appearance and detailing can be tailored to the geometry and character of a building.",
+    note: "Roofing · Façades · Junctions",
+    tone: "zinc",
+  },
+  {
+    number: "02",
+    id: "copper",
+    name: "Copper",
+    description: "A distinctive material for architectural roofing and cladding. Its surface develops and changes naturally over time, giving each installation a character that evolves.",
+    note: "Roofing · Flashings · Features",
+    tone: "copper",
+  },
+  {
+    number: "03",
+    id: "aluminium",
+    name: "Aluminium",
+    description: "A lightweight metal used in a range of architectural finishes and formed systems. It offers flexibility when coordinating roof planes, façades and detailed edges.",
+    note: "Roofing · Cladding · Profiles",
+    tone: "aluminium",
+  },
+  {
+    number: "04",
+    id: "stainless-steel",
+    name: "Stainless steel",
+    description: "A considered option for projects where a clean metallic finish and precise detailing are central to the architectural brief.",
+    note: "Roofing · Cladding · Detail work",
+    tone: "steel",
+  },
+];
+
+const systems = [
+  {
+    number: "01",
+    name: "Standing seam",
+    description: "Raised longitudinal seams create a clear rhythm across the roof or façade. The system can follow simple planes and more involved architectural forms.",
+    tags: "Linear expression · Roofs and façades",
+  },
+  {
+    number: "02",
+    name: "Flat-lock",
+    description: "A panel-based approach that creates a quieter, more articulated surface. Panel proportions and joint patterns can be coordinated with the wider design.",
+    tags: "Panel expression · Detailed surfaces",
+  },
+  {
+    number: "03",
+    name: "Interlocking systems",
+    description: "A system of shaped units that connect to form a consistent metal surface. Selection depends on the building geometry and project specification.",
+    tags: "Modular expression · Roof applications",
+  },
+];
 ---
-<BaseLayout title="Materials & Systems | Metal Roof Ltd" description="Explore zinc, copper, aluminium, stainless steel and architectural metal cladding.">
-<section class="page-hero"><div class="container"><p class="eyebrow">Materials / 02</p><h1 class="display-heading">A study in<br /><em>materials.</em></h1><p>Material and system selection should respond to the building, the detailing and the project specification.</p></div></section>
-<section class="material-list container">{materials.map((material,index)=><article id={material.id}><span>0{index+1}</span><div><h2 class="display-heading">{material.name}</h2><p>{material.copy}</p></div><a href="/request-a-quote/" aria-label={"Enquire about " + material.name}>↗</a></article>)}</section>
+
+<BaseLayout
+  title="Materials & Systems | Metal Roof Ltd"
+  description="Explore zinc, copper, aluminium and stainless steel, alongside standing-seam, flat-lock and interlocking architectural metal systems."
+>
+  <section class="materials-hero">
+    <img
+      class="materials-hero__image"
+      src="/images/6DC1835A-3577-409D-ACCC-3F7D7D679AC5.jpeg"
+      alt="Architectural metal roofing and cladding meeting masonry and glazing"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="materials-hero__overlay"></div>
+    <div class="container materials-hero__content">
+      <p class="eyebrow">Materials &amp; systems / 02</p>
+      <h1 class="display-heading">The material<br />shapes <em>the result.</em></h1>
+      <p>Metal selection, panel geometry and detailing work together. We consider the material and system in the context of the building and its architectural intent.</p>
+      <a href="#material-range" class="hero-scroll">Explore the material range <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="materials-hero__index">METAL ROOF LTD <span>—</span> MATERIAL LIBRARY</div>
+  </section>
+
+  <section class="material-section" id="material-range">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Material palette</p>
+          <h2 class="display-heading">Four metals.<br /><em>Different characters.</em></h2>
+        </div>
+        <p class="section-heading__copy">The right choice depends on the design, exposure, substrate, detailing requirements and project specification. Each material should be assessed in context rather than selected on appearance alone.</p>
+      </div>
+
+      <div class="material-grid">
+        {materials.map((material) => (
+          <article class="material-card" id={material.id}>
+            <div class:list={["material-card__surface", "material-card__surface--" + material.tone]} aria-hidden="true">
+              <span class="material-card__number">{material.number}</span>
+              <span class="material-card__grain"></span>
+            </div>
+            <div class="material-card__body">
+              <div class="material-card__heading">
+                <h3 class="display-heading">{material.name}</h3>
+                <a href={"/request-a-quote/?material=" + material.id} aria-label={"Enquire about " + material.name}>↗</a>
+              </div>
+              <p>{material.description}</p>
+              <span class="material-card__note">{material.note}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="material-disclaimer">Surface graphics are illustrative only. Final material, finish, thickness and specification are confirmed for each project.</p>
+    </div>
+  </section>
+
+  <section class="systems-section" id="systems">
+    <div class="container systems-section__layout">
+      <div class="systems-section__intro">
+        <p class="eyebrow">02 / Form &amp; installation</p>
+        <h2 class="display-heading">The system<br /><em>sets the rhythm.</em></h2>
+        <p>Panel format and joint design influence how a metal surface reads across the building. The system is selected to suit the geometry, design intent and technical requirements.</p>
+        <a href="/projects/" class="text-link">See project imagery <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="system-list">
+        {systems.map((system) => (
+          <article class="system-item">
+            <span class="system-item__number">{system.number}</span>
+            <div>
+              <h3>{system.name}</h3>
+              <p>{system.description}</p>
+              <span class="system-item__tags">{system.tags}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="selection-section">
+    <div class="container selection-section__inner">
+      <p class="eyebrow">03 / Project-specific selection</p>
+      <h2 class="display-heading">Good detailing<br />starts <em>with a conversation.</em></h2>
+      <div class="selection-section__bottom">
+        <p>Share the building type, location, design intent and any available drawings. We can discuss the appropriate material and system for the scope of work.</p>
+        <a href="/request-a-quote/" class="selection-cta">Discuss your project <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
-<style>.page-hero{padding:13rem 0 7rem;background:#252c2d;color:#f5f3ee}.page-hero h1{margin:2rem 0;font-size:clamp(4rem,10vw,9rem)}.page-hero h1 em{color:#b8b2a5}.page-hero p:last-child{max-width:34rem;color:#c4c6bf;line-height:1.7}.material-list{padding-block:5rem}.material-list article{display:grid;grid-template-columns:4rem 1fr auto;align-items:center;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--color-line)}.material-list article>span{color:#85867d;font-size:.7rem}.material-list h2{margin:0;font-size:clamp(2.5rem,5vw,5rem)}.material-list p{max-width:35rem;color:#666b66;line-height:1.7}.material-list article>a{font-size:1.5rem}@media(max-width:600px){.material-list article{grid-template-columns:2rem 1fr auto;gap:.8rem}}</style>
+
+<style>
+.materials-hero{position:relative;display:flex;min-height: min(820px, 94svh);align-items:flex-end;overflow:hidden;background:#252c2d;color:#f5f3ee;isolation:isolate}
+.materials-hero__image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(.64) saturate(.72)}
+.materials-hero__overlay{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(18,23,24,.88),rgba(18,23,24,.34) 76%),linear-gradient(0deg,rgba(18,23,24,.7),transparent 60%)}
+.materials-hero__content{padding-top:13rem;padding-bottom:8rem}
+.materials-hero__content>.eyebrow{color:#d0c8b9}
+.materials-hero h1{max-width:950px;margin:2.2rem 0;font-size:clamp(4rem,9vw,9rem);line-height:.96}
+.materials-hero h1 em,.section-heading h2 em,.systems-section h2 em,.selection-section h2 em{color:#c6bdad;font-weight:400}
+.materials-hero__content>p:not(.eyebrow){max-width:34rem;color:rgba(245,243,238,.82);font-size:1rem;line-height:1.8}
+.hero-scroll{display:inline-flex;gap:1.5rem;align-items:center;margin-top:2rem;padding-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.55);font-size:.65rem;letter-spacing:.13em;text-transform:uppercase}
+.materials-hero__index{position:absolute;right:max(1rem,calc((100vw - 1440px)/2));bottom:2rem;color:rgba(255,255,255,.68);font-size:.55rem;letter-spacing:.16em}
+.materials-hero__index span{padding-inline:.6rem;color:#c6bdad}
+.material-section{padding:8rem 0 7rem;background:var(--color-paper);color:var(--color-ink)}
+.section-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:end;margin-bottom:4rem}
+.section-heading .eyebrow,.systems-section .eyebrow,.selection-section .eyebrow{color:#77776f}
+.section-heading h2,.systems-section h2,.selection-section h2{margin:1.6rem 0 0;font-size:clamp(3.2rem,6.6vw,6.7rem);line-height:.98}
+.section-heading__copy{max-width:34rem;margin:0 0 .4rem;color:#686b66;font-size:.94rem;line-height:1.85}
+.material-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem 1.5rem}
+.material-card{min-width:0}
+.material-card__surface{position:relative;display:flex;aspect-ratio:1.62;align-items:flex-start;overflow:hidden;padding:1.2rem;background:#b9b9b2;isolation:isolate}
+.material-card__surface::before,.material-card__surface::after{position:absolute;z-index:-1;inset:0;content:""}
+.material-card__surface--zinc::before{background:linear-gradient(125deg,#d2d3ce 0%,#929994 38%,#bfc2bd 62%,#7c8582 100%)}
+.material-card__surface--copper::before{background:linear-gradient(125deg,#9b5941 0%,#c18a68 38%,#7e4739 68%,#bd8a68 100%)}
+.material-card__surface--aluminium::before{background:linear-gradient(125deg,#e1e0d8 0%,#a7aaa7 45%,#d1d1c9 70%,#858d8d 100%)}
+.material-card__surface--steel::before{background:linear-gradient(125deg,#687174 0%,#c3c8c5 42%,#858e90 70%,#d9d9d2 100%)}
+.material-card__surface::after{opacity:.24;background:repeating-linear-gradient(90deg,transparent 0,transparent 28px,rgba(255,255,255,.22) 29px,transparent 31px)}
+.material-card__grain{position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.24) 48%,transparent 72%);mix-blend-mode:soft-light}
+.material-card__number{color:rgba(20,25,25,.75);font-size:.62rem;font-weight:700;letter-spacing:.15em}
+.material-card__body{padding:1.25rem 0 0;border-top:1px solid #c8c7c0}
+.material-card__heading{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.material-card__heading h3{margin:0;font-size:clamp(2rem,4vw,3.8rem);font-weight:400}
+.material-card__heading>a{display:grid;width:2.5rem;height:2.5rem;place-items:center;border:1px solid #c8c7c0;border-radius:50%;font-size:1rem;transition:background .2s,color .2s}
+.material-card__heading>a:hover{background:#252c2d;color:white}
+.material-card__body>p{max-width:34rem;color:#666b66;font-size:.88rem;line-height:1.8}
+.material-card__note{display:block;margin-top:1.2rem;color:#7a7a72;font-size:.58rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
+.material-disclaimer{margin:3rem 0 0;color:#7a7a72;font-size:.68rem;line-height:1.6}
+.systems-section{padding:8rem 0;background:#252c2d;color:#f5f3ee}
+.systems-section__layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:7rem}
+.systems-section__intro{position:sticky;top:7rem;align-self:start}
+.systems-section__intro>p:not(.eyebrow){max-width:27rem;margin:2rem 0;color:#c0c2bc;font-size:.9rem;line-height:1.85}
+.text-link{display:inline-flex;gap:1.2rem;align-items:center;margin-top:1rem;padding-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.45);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase}
+.system-list{border-top:1px solid rgba(255,255,255,.2)}
+.system-item{display:grid;grid-template-columns:3rem 1fr;gap:1.5rem;padding:2.5rem 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.system-item__number{padding-top:.45rem;color:#b8ad9b;font-size:.65rem}
+.system-item h3{margin:0;font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.7rem);font-weight:400}
+.system-item p{max-width:37rem;margin:.9rem 0;color:#c0c2bc;font-size:.88rem;line-height:1.8}
+.system-item__tags{color:#c6bdad;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase}
+.selection-section{padding:7rem 0;background:#777e79;color:#fff}
+.selection-section h2{margin:1.5rem 0 3rem;font-size:clamp(3.5rem,7vw,7rem)}
+.selection-section__bottom{display:flex;justify-content:space-between;align-items:end;gap:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.35)}
+.selection-section__bottom>p{max-width:33rem;margin:0;color:rgba(255,255,255,.82);font-size:.9rem;line-height:1.8}
+.selection-cta{display:inline-flex;gap:1.5rem;align-items:center;flex-shrink:0;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.7);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:800px){.section-heading,.systems-section__layout{grid-template-columns:1fr;gap:2.5rem}.systems-section__intro{position:static}.section-heading__copy{max-width:42rem}.materials-hero{min-height:760px}}
+@media(max-width:600px){.materials-hero{min-height:88svh}.materials-hero__content{padding-top:10rem;padding-bottom:7rem}.materials-hero h1{font-size:clamp(3.6rem,15vw,5.8rem)}.materials-hero__index{font-size:.45rem}.material-section,.systems-section{padding:5rem 0}.section-heading h2,.systems-section h2{font-size:clamp(3rem,13vw,4.7rem)}.material-grid{grid-template-columns:1fr;gap:2.8rem}.material-card__surface{aspect-ratio:1.5}.material-card__heading h3{font-size:2.8rem}.systems-section__layout{gap:3rem}.system-item{grid-template-columns:2rem 1fr;gap:1rem;padding:2rem 0}.selection-section{padding:5rem 0}.selection-section h2{font-size:clamp(3rem,13vw,5rem)}.selection-section__bottom{align-items:flex-start;flex-direction:column;gap:2rem}}
+@media(max-width:375px){.materials-hero h1{font-size:3.45rem}.material-card__heading h3{font-size:2.5rem}.system-item h3{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){.material-card__heading>a{transition:none}}
+</style>
