@@ -3,13 +3,13 @@ import Button from "../ui/Button.astro";
 const heroImage = "https://metalroof.ltd.uk/wp-content/uploads/2026/06/HallwoodHouse-externals-16-scaled.jpg";
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <img class="hero__image" src={heroImage} alt="Metal Roof Ltd architectural metal cladding on an apartment building in Chatham" fetchpriority="high" decoding="async" />
+  <img class="hero__image" src={heroImage} alt="Architectural metal cladding on an apartment building in Chatham, from the Metal Roof Ltd portfolio" fetchpriority="high" decoding="async" />
   <div class="hero__shade"></div>
   <div class="container hero__content">
     <p class="eyebrow hero__eyebrow" data-reveal>Architectural metal roofing &amp; cladding · Kent and the South East</p>
-    <h1 id="hero-title" class="display-heading hero__title" data-reveal>Architectural<br />metalwork.<br /><em>Built to stand apart.</em></h1>
-    <p class="hero__description" data-reveal>Metal roofing and cladding in zinc, copper, aluminium and stainless steel for residential and commercial projects.</p>
-    <div class="hero__actions" data-reveal><Button href="/request-a-quote/" variant="accent">Get a Project Quote</Button><a class="hero__secondary" href="/projects/">View Our Projects <svg class="icon-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    <h1 id="hero-title" class="display-heading hero__title" data-reveal>Architectural<br />metal roofing &amp;<br /><em>cladding.</em></h1>
+    <p class="hero__description" data-reveal>Metal Roof Ltd works with zinc, copper, aluminium and stainless steel roofing and cladding systems for residential and commercial projects across Kent and the South East.</p>
+    <div class="hero__actions" data-reveal><Button href="/request-a-quote/" variant="accent">Discuss Your Project</Button><a class="hero__secondary" href="/projects/">View Our Projects <svg class="icon-arrow" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
   </div>
   <div class="hero__foot container"><span>METAL ROOF LTD — CANTERBURY, KENT</span><a href="#intro">EXPLORE THE COMPANY <span aria-hidden="true">↓</span></a></div>
 </section>
@@ -22,7 +22,7 @@ const heroImage = "https://metalroof.ltd.uk/wp-content/uploads/2026/06/HallwoodH
 .hero__eyebrow::before{width:1.8rem;height:2px;background:var(--color-accent);content:""}
 .hero__title{max-width:1000px;margin:0;font-size:clamp(3.8rem,8.5vw,8.8rem);line-height:.96}
 .hero__title em{color:var(--color-accent);font-weight:600}
-.hero__description{max-width:34rem;margin:2rem 0 2.4rem;color:rgba(255,255,255,.9);font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75}
+.hero__description{max-width:38rem;margin:2rem 0 2.4rem;color:rgba(255,255,255,.92);font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75}
 .hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:2rem}
 .hero__secondary{display:inline-flex;align-items:center;gap:1.2rem;color:white;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .hero__secondary .icon-arrow{width:1rem;height:1rem;transition:transform .2s ease}.hero__secondary:hover .icon-arrow{transform:translate(3px,-3px)}
