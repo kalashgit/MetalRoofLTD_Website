@@ -11,28 +11,28 @@ const links = [
 <header class="site-header">
   <div class="site-header__inner container">
     <a class="wordmark" href="/" aria-label="Metal Roof Ltd home">
-      <span class="wordmark__main">METAL<span>ROOF</span></span>
+      <span class="wordmark__main">METAL<span>ROOF</span><i aria-hidden="true">.</i></span>
       <span class="wordmark__sub">LIMITED · ARCHITECTURAL METALWORK</span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
     <div class="site-header__actions">
-      <Button href="/request-a-quote/" variant="light">Request a Quote</Button>
+      <Button href="/request-a-quote/" variant="accent">Request a Quote</Button>
       <MobileNavigation client:load />
     </div>
   </div>
 </header>
 <style>
-.site-header{position:absolute;z-index:40;inset:0 0 auto;color:white;border-bottom:1px solid rgba(255,255,255,.2)}
+.site-header{position:absolute;z-index:40;inset:0 0 auto;color:white;border-bottom:1px solid rgba(255,255,255,.22)}
 .site-header__inner{min-height:var(--header-height);display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .wordmark{display:grid;gap:.28rem;flex-shrink:0}
-.wordmark__main{font-family:var(--font-display);font-size:1.18rem;font-weight:800;letter-spacing:.07em;line-height:1}
-.wordmark__main span{font-weight:400}
-.wordmark__sub{color:rgba(255,255,255,.76);font-size:.47rem;letter-spacing:.16em}
+.wordmark__main{font-family:var(--font-display);font-size:1.28rem;font-weight:800;letter-spacing:.055em;line-height:1}
+.wordmark__main span{font-weight:500}.wordmark__main i{color:var(--color-accent);font-style:normal}
+.wordmark__sub{color:rgba(255,255,255,.78);font-size:.47rem;letter-spacing:.16em}
 .desktop-nav{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.4rem);margin-left:auto}
-.desktop-nav a{color:rgba(255,255,255,.88);font-size:.68rem;font-weight:600;letter-spacing:.025em;transition:color .2s ease}
-.desktop-nav a:hover{color:white}
+.desktop-nav a{color:rgba(255,255,255,.92);font-size:.68rem;font-weight:700;letter-spacing:.025em;transition:color .2s ease}
+.desktop-nav a:hover{color:var(--color-accent)}
 .site-header__actions{display:flex;align-items:center;gap:1rem}
 @media(max-width:900px){.site-header__inner{gap:1rem}.desktop-nav{gap:1rem}.desktop-nav a{font-size:.62rem}}
 @media(max-width:760px){.site-header__inner{min-height:4.75rem}.desktop-nav,.site-header__actions>:global(.button){display:none}}
