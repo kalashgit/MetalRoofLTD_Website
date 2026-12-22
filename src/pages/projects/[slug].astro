@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import { projects } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const index = projects.findIndex((item) => item.slug === project.slug);
+const previous = projects[(index - 1 + projects.length) % projects.length];
+const next = projects[(index + 1) % projects.length];
+---
+<BaseLayout title={project.title + " | Metal Roof Ltd"} description={project.summary}>
+  <article class="project-detail">
+    <header class="project-detail__hero">
+      <div class="container project-detail__hero-inner">
+        <a class="project-detail__back" href="/projects/">← Back to projects</a>
+        <p class="eyebrow">Metal Roof Ltd / Project {String(index + 1).padStart(2, "0")}</p>
+        <h1 class="display-heading">{project.title}</h1>
+        <div class="project-detail__meta">
+          <div><span>Location</span><strong>{project.location}</strong></div>
+          <div><span>Material / scope</span><strong>{project.material}</strong></div>
+          <div><span>Category</span><strong>{project.category}</strong></div>
+        </div>
+      </div>
+    </header>
+    <figure class="project-detail__image">
+      <img src={project.image} alt={project.imageAlt} fetchpriority="high" decoding="async" />
+      <figcaption class="container">Project photography published by Metal Roof Ltd.</figcaption>
+    </figure>
+    <section class="project-detail__body section-pad">
+      <div class="container project-detail__body-grid">
+        <div><p class="eyebrow">Project overview</p><h2 class="display-heading">A closer look<br /><em>at the work.</em></h2></div>
+        <div class="project-detail__copy">
+          <p>{project.summary}</p>
+          <p>This project is part of the Metal Roof Ltd portfolio. The project title, location, material identification and image above are based on the company's published listing. Further technical specifications, dimensions and project dates are not stated here.</p>
+          <a class="project-detail__source" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">Open original company project page <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
+          <div class="project-detail__cta"><p>Discuss a similar roofing or cladding requirement.</p><Button href={"/request-a-quote/?material=" + (project.category === "Zinc" ? "zinc" : project.category === "Aluminium" ? "aluminium" : "")} variant="accent">Discuss Your Project</Button></div>
+        </div>
+      </div>
+    </section>
+    <nav class="project-detail__pagination container" aria-label="Project navigation">
+      <a href={"/projects/" + previous.slug + "/"}><span>Previous project</span><strong>{previous.title}</strong></a>
+      <a href={"/projects/" + next.slug + "/"}><span>Next project</span><strong>{next.title}</strong></a>
+    </nav>
+  </article>
+</BaseLayout>
+<style>
+.project-detail__hero{padding:11rem 0 4.5rem;background:var(--color-graphite);color:#fff}
+.project-detail__hero-inner{max-width:1440px}
+.project-detail__back{display:inline-flex;margin-bottom:3.5rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,.55);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.project-detail__hero .eyebrow{color:var(--color-accent)}
+.project-detail__hero h1{max-width:1050px;margin:1.5rem 0 3rem;font-size:clamp(3rem,7.8vw,7.5rem);line-height:.98}
+.project-detail__meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;max-width:850px;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.28)}
+.project-detail__meta>div{display:grid;gap:.4rem}.project-detail__meta span{color:#c8c8c8;font-size:.58rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.project-detail__meta strong{color:#fff;font-family:var(--font-display);font-size:.95rem;font-weight:700}
+.project-detail__image{margin:0;background:#e8e8e8}
+.project-detail__image img{width:100%;height:clamp(320px,64vw,760px);object-fit:cover}
+.project-detail__image figcaption{padding-block:.8rem;color:#555;font-size:.6rem;letter-spacing:.04em}
+.project-detail__body{background:#fff;color:#111}
+.project-detail__body-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem}
+.project-detail__body .eyebrow{color:#555}
+.project-detail__body h2{margin:1.3rem 0 0;font-size:clamp(2.8rem,5vw,5.5rem)}
+.project-detail__body h2 em{color:#666}
+.project-detail__copy>p{margin:0 0 1.3rem;color:#414141;font-size:.95rem;line-height:1.85}
+.project-detail__source{display:inline-flex;align-items:center;gap:1rem;margin-top:.5rem;padding-bottom:.6rem;border-bottom:2px solid var(--color-accent);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.project-detail__source svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.5}
+.project-detail__cta{display:grid;justify-items:start;gap:1rem;margin-top:3rem;padding:1.5rem;border:1px solid #c8c8c8;border-left:4px solid var(--color-accent);background:#f7f7f7}
+.project-detail__cta p{margin:0;font-size:.82rem;font-weight:700}
+.project-detail__pagination{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-block:2rem 4rem}
+.project-detail__pagination a{display:grid;gap:.6rem;min-width:0;padding:1.2rem;border:1px solid #bbb}
+.project-detail__pagination a:last-child{text-align:right}
+.project-detail__pagination span{color:#555;font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.project-detail__pagination strong{font-family:var(--font-display);font-size:1rem}
+@media(max-width:760px){.project-detail__hero{padding:9rem 0 3.5rem}.project-detail__back{margin-bottom:2.5rem}.project-detail__meta{gap:.8rem}.project-detail__meta strong{font-size:.82rem}.project-detail__body-grid{grid-template-columns:1fr;gap:2rem}.project-detail__image img{height:65vw;min-height:260px}}
+@media(max-width:480px){.project-detail__hero h1{font-size:clamp(2.7rem,12vw,4rem)}.project-detail__meta{grid-template-columns:1fr 1fr}.project-detail__pagination a{padding:.8rem}.project-detail__pagination strong{font-size:.85rem}}
+</style>
