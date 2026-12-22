@@ -112,7 +112,7 @@ export const projects: MetalRoofProject[] = [
   },
   {
     slug: "coppice-house-polegate",
-    title: "Polegate House — Zinc Extension",
+    title: "Coppice House, Polegate — Zinc Extension",
     location: "Polegate, East Sussex",
     category: "Zinc",
     material: "Zinc roofing and cladding",
