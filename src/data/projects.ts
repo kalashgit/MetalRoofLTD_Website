@@ -34,7 +34,7 @@ export const projects: MetalRoofProject[] = [
     system: "Aluminium sidings",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2024/10/TWWind_top.jpg",
     imageAlt: "Aluminium cladding project in Tunbridge Wells shown in the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/",
+    sourceUrl: "https://metalroof.ltd.uk/news/aluminium-cladding-in-tunbridge-wells-kent",
     summary: "Prefa aluminium sidings used to clad the top floor and stairwell of a property in Tunbridge Wells, Kent.",
   },
   {
@@ -177,9 +177,10 @@ export const projects: MetalRoofProject[] = [
     location: "London",
     category: "Zinc",
     material: "elZinc Rainbow Brown",
+    system: "Roofing and cladding",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2018/10/Thirl_lge-scaled.jpg",
     imageAlt: "elZinc Rainbow Brown project image from the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/",
+    sourceUrl: "https://metalroof.ltd.uk/featured/elzinc-rainbow-brown-zinc",
     summary: "elZinc Rainbow Brown was used for roofing and cladding on a London new-build terrace of six modern houses.",
   },
   {
@@ -188,9 +189,10 @@ export const projects: MetalRoofProject[] = [
     location: "Elsdale Street, Hackney, London",
     category: "Zinc",
     material: "VM Anthra zinc",
+    system: "Plain, perforated, curved and curved-perforated Sinewave cladding panels",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2017/04/Elsd_lge.jpg",
     imageAlt: "VM Zinc Sinewave cladding project image from the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/",
+    sourceUrl: "https://metalroof.ltd.uk/news/vm-zinc-sinewave-cladding",
     summary: "A VM Zinc Sinewave cladding project in Elsdale Street, Hackney, using plain, perforated, curved and curved-perforated panels made to order.",
   },
 ];
