@@ -17,7 +17,7 @@ const { href, variant = "dark" } = Astro.props;
 .button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
 .button--outline{background:transparent;border-color:currentColor;color:inherit}
 .button--outline:hover{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-ink)}
-.button:focus-visible{outline:3px solid var(--color-accent);outline-offset:4px}
+.button:focus-visible{outline:3px solid #111;outline-offset:3px;box-shadow:0 0 0 6px var(--color-accent)}
 @media(max-width:420px){.button{min-width:min(100%,13.5rem)}}
 @media(prefers-reduced-motion:reduce){.button,.button__arrow{transition:none}}
 </style>
