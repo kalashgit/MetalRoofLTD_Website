@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+
+const areas = [
+  {
+    slug: "kent",
+    name: "Kent",
+    description: "Metal Roof Ltd is based in Broad Oak, Canterbury, and undertakes architectural metal roofing and cladding work across Kent. Its published portfolio includes projects in Chatham, Tunbridge Wells, Rochester and Whitstable.",
+    places: ["Canterbury", "Chatham", "Tunbridge Wells", "Rochester", "Whitstable"],
+    projects: [
+      { title: "Full vertical cladding system", place: "Chatham", href: "/projects/vertical-cladding-chatham/" },
+      { title: "Aluminium cladding", place: "Tunbridge Wells", href: "/projects/aluminium-cladding-tunbridge-wells/" },
+      { title: "New storey clad in zinc", place: "Rochester", href: "/projects/zinc-clad-storey-rochester/" },
+      { title: "Natural zinc to seaside flats", place: "Whitstable", href: "/projects/natural-zinc-whitstable/" },
+      { title: "Zinc to Kent house extension", place: "Kent", href: "/projects/zinc-kent-house-extension/" },
+    ],
+  },
+  {
+    slug: "sussex",
+    name: "Sussex",
+    description: "Metal Roof Ltd lists Sussex within its working area. Published project references include roofing and cladding work in Horsham, Eastbourne, Chailey, Blackboys, Polegate, Hadlow Down and Lewes.",
+    places: ["Horsham", "Eastbourne", "Chailey", "Blackboys", "Polegate", "Hadlow Down", "Lewes"],
+    projects: [
+      { title: "Rheinzink eco lodges", place: "Horsham", href: "/projects/rheinzink-eco-lodges-horsham/" },
+      { title: "Zinc roof on compact house", place: "Eastbourne", href: "/projects/compact-zinc-roof-eastbourne/" },
+      { title: "VM Anthra zinc to house", place: "Chailey", href: "/projects/anthra-zinc-chailey/" },
+      { title: "VM Anthra zinc to house and garage", place: "Blackboys", href: "/projects/anthra-zinc-blackboys/" },
+      { title: "Coppice House zinc extension", place: "Polegate", href: "/projects/coppice-house-polegate/" },
+      { title: "Large zinc roof to new-build", place: "Hadlow Down", href: "/projects/little-england-farm-hadlow-down/" },
+      { title: "Viper's Wharf zinc cladding", place: "Lewes", href: "/projects/vipers-wharf-lewes/" },
+      { title: "Bronze-finish copper cladding", place: "Sussex", href: "/projects/bronze-copper-sussex-house/" },
+    ],
+  },
+  {
+    slug: "surrey",
+    name: "Surrey",
+    description: "Surrey is included in Metal Roof Ltd's stated service area. The company does not currently list a specific Surrey project in the portfolio shown on this website. Enquiries can establish the location, scope and suitability of a project.",
+    places: ["Surrey"],
+    projects: [],
+  },
+  {
+    slug: "london",
+    name: "London",
+    description: "Metal Roof Ltd states that it undertakes work in parts of London. Its published portfolio includes zinc roofing and cladding references in London, including a Sinewave cladding project in Hackney.",
+    places: ["London", "Hackney"],
+    projects: [
+      { title: "elZinc Rainbow Brown roofing and cladding", place: "London", href: "/projects/elzinc-rainbow-brown/" },
+      { title: "VM Zinc Sinewave cladding", place: "Hackney", href: "/projects/vm-zinc-sinewave-cladding/" },
+    ],
+  },
+];
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props;
+---
+<BaseLayout
+  title={"Metal Roofing & Cladding in " + area.name + " | Metal Roof Ltd"}
+  description={"Metal Roof Ltd undertakes architectural metal roofing and cladding projects in " + area.name + ". Explore published project references and discuss your location and requirements."}
+>
+  <section class="area-hero">
+    <div class="container">
+      <a class="area-back" href="/service-areas/">← All service areas</a>
+      <p class="eyebrow">Metal Roof Ltd / Service area</p>
+      <h1 class="display-heading">Metal roofing<br /><em>in {area.name}.</em></h1>
+      <p>{area.description}</p>
+      <Button href={"/request-a-quote/?location=" + area.slug} variant="accent">Discuss a {area.name} project</Button>
+    </div>
+  </section>
+  <section class="area-detail section-pad">
+    <div class="container">
+      <div class="area-detail__intro">
+        <div><p class="eyebrow">Published project references</p><h2 class="display-heading">Work across<br /><em>{area.name}.</em></h2></div>
+        <div><p>Metal Roof Ltd works with zinc, copper, aluminium and stainless steel, using standing seam, flat-lock and interlocking systems for architectural roofing and cladding.</p><p>Project suitability depends on the building, location, design intent and scope. Share the project details to start a discussion.</p></div>
+      </div>
+      {area.projects.length > 0 ? (
+        <div class="area-project-grid">
+          {area.projects.map((project) => <a href={project.href}><span>{project.title}</span><small>{project.place}</small><b aria-hidden="true">↗</b></a>)}
+        </div>
+      ) : (
+        <p class="area-empty">No individual Surrey project is currently identified in the portfolio published on this website. Contact the team to discuss a project in the area.</p>
+      )}
+      <p class="area-places"><strong>Published location references:</strong> {area.places.join(" · ")}</p>
+    </div>
+  </section>
+  <section class="area-cta">
+    <div class="container">
+      <p class="eyebrow">Your project / {area.name}</p>
+      <h2 class="display-heading">Start with<br /><em>the brief.</em></h2>
+      <p>Include the project postcode, building type, intended roofing or cladding scope and any preferred material. You can select PDF or DWG drawings on the enquiry form and attach them to your email draft before sending.</p>
+      <Button href={"/request-a-quote/?location=" + area.slug}>Make a project enquiry</Button>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+.area-hero{padding:12rem 0 7rem;background:#0a0a0a;color:#fff}
+.area-back{display:inline-block;margin-bottom:3rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,.55);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.area-hero .eyebrow,.area-cta .eyebrow{color:#ffd400}
+.area-hero h1{max-width:1000px;margin:2rem 0;font-size:clamp(4rem,9vw,8rem);line-height:.96}
+.area-hero h1 em,.area-detail h2 em,.area-cta h2 em{color:#ffd400;font-weight:450}
+.area-hero>div>p:not(.eyebrow){max-width:42rem;margin:0 0 2rem;color:#dedede;font-size:1rem;line-height:1.85}
+.area-detail{background:#f2f2f2;color:#111}
+.area-detail__intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:3rem}
+.area-detail h2{margin:1rem 0 0;font-size:clamp(3rem,6vw,6rem);line-height:1}
+.area-detail__intro>div:last-child{padding-top:1rem}
+.area-detail__intro>div:last-child p{color:#454545;font-size:.92rem;line-height:1.85}
+.area-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;border-top:1px solid #bbb}
+.area-project-grid a{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid #bbb}
+.area-project-grid a span{font-size:.85rem;font-weight:750}
+.area-project-grid a small{color:#555;font-size:.7rem}
+.area-project-grid a b{grid-column:2;grid-row:1/3}
+.area-empty{padding:1.5rem;border-left:3px solid #ffd400;background:#fff;color:#444;line-height:1.8}
+.area-places{margin:2rem 0 0;color:#555;font-size:.72rem;line-height:1.7}
+.area-cta{padding:6rem 0;background:#0a0a0a;color:#fff}
+.area-cta h2{margin:1.5rem 0;font-size:clamp(3.5rem,7vw,6.8rem);line-height:1}
+.area-cta>div>p:not(.eyebrow){max-width:40rem;margin:0 0 2rem;color:#dedede;line-height:1.85}
+@media(max-width:760px){.area-hero{padding:10rem 0 5rem}.area-hero h1{font-size:clamp(3.5rem,13vw,5.5rem)}.area-detail__intro{grid-template-columns:1fr;gap:1.5rem}.area-detail{padding-block:5rem}.area-detail h2{font-size:clamp(3rem,12vw,4.7rem)}.area-project-grid{grid-template-columns:1fr}.area-cta{padding:4rem 0}.area-cta h2{font-size:clamp(3.3rem,13vw,5.2rem)}}
+</style>
