@@ -46,9 +46,19 @@ const featured = [
       </div>
     </div>
   </section>
+  <section class="testimonials section-pad" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="testimonials__heading"><div><p class="eyebrow">03 / Client feedback</p><h2 id="testimonials-title" class="display-heading">Words from<br /><em>the people we work with.</em></h2></div><a href="https://www.ribaj.com/products/new-house-hadlow-down" target="_blank" rel="noopener noreferrer">Read the RIBA Journal feature <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></a></div>
+      <div class="testimonial-grid">
+        <article class="testimonial-card"><p class="testimonial-card__project">Coppice House · Polegate</p><blockquote>“Thanks to you and the team for all the work. We get a lot of very positive comments from passers-by.”</blockquote><p class="testimonial-card__byline">Customer feedback</p></article>
+        <article class="testimonial-card"><p class="testimonial-card__project">Little England Farm</p><blockquote>“Thank you for your superb work to the above.”</blockquote><p class="testimonial-card__byline">Duncan Baker-Brown · BBM Architects</p><a class="testimonial-card__link" href="https://www.ribaj.com/products/new-house-hadlow-down" target="_blank" rel="noopener noreferrer">Read the RIBA Journal feature</a></article>
+        <article class="testimonial-card"><p class="testimonial-card__project">Viper’s Wharf · Lewes</p><blockquote>“Absolutely delighted with your work… appreciated your attention to detail and the trouble you have taken.”</blockquote><p class="testimonial-card__byline">Liz Johnson</p></article>
+      </div>
+    </div>
+  </section>
   <section class="materials-preview">
     <div class="container materials-preview__inner">
-      <div><p class="eyebrow">02 / Materials &amp; systems</p><h2 class="display-heading">Four metals.<br /><em>One considered approach.</em></h2></div>
+      <div><p class="eyebrow">04 / Materials &amp; systems</p><h2 class="display-heading">Four metals.<br /><em>One considered approach.</em></h2></div>
       <div class="materials-preview__content">
         <p>Zinc, copper, aluminium and stainless steel, formed into standing-seam, flat-lock and interlocking systems. Material and system selection depends on the building, design intent and project requirements.</p>
         <div class="materials-list">
@@ -98,6 +108,18 @@ const featured = [
 .preview-card__caption{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:1rem 0;border-top:1px solid #c9c6bd}
 .preview-card__caption h3{margin:0;font-family:var(--font-display);font-size:1.15rem;font-weight:600}
 .preview-card__caption p{margin:.25rem 0 0;color:#626964;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase}
+.testimonials{background:#e5e2d9;color:var(--color-ink)}
+.testimonials__heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.2rem}
+.testimonials__heading h2{margin:1.2rem 0 0;font-size:clamp(2.5rem,5vw,5rem)}
+.testimonials__heading h2 em{color:var(--color-metal);font-weight:500}
+.testimonials__heading>a{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-bottom:1px solid #747b77;font-size:.64rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.testimonials svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.5}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.testimonial-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;min-height:15rem;padding:1.35rem;border:1px solid #c1beb5;background:#efede7}
+.testimonial-card__project{margin:0;color:#626964;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.testimonial-card blockquote{margin:1.4rem 0;font-family:var(--font-display);font-size:clamp(1.05rem,1.5vw,1.35rem);font-weight:500;line-height:1.45;letter-spacing:-.025em}
+.testimonial-card__byline{margin:auto 0 0;color:#525b57;font-size:.68rem;font-weight:700}
+.testimonial-card__link{margin-top:.7rem;color:#414946;font-size:.62rem;text-decoration:underline;text-underline-offset:3px}
 .materials-preview{padding:var(--section-space) 0;background:#dcd8ce;color:var(--color-ink)}
 .materials-preview__inner{display:grid;grid-template-columns:1fr .9fr;gap:5rem}
 .materials-preview__content>p{max-width:34rem;margin:0 0 1.5rem;color:#414946;font-size:.9rem;line-height:1.8}
@@ -110,6 +132,6 @@ const featured = [
 .closing h2 em{color:#c7bdad;font-weight:500}
 .closing__inner>div:last-child>p{max-width:30rem;margin:0 0 1.5rem;color:#d0d2cc;font-size:.9rem;line-height:1.8}
 .closing__phone{display:block;width:max-content;margin-top:1rem;color:#e0ded7;font-size:.75rem;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:760px){.trust-strip__inner{grid-template-columns:1fr 1fr;gap:.8rem 1rem;padding-block:1rem}.trust-strip__inner>span,.trust-strip__inner>a{font-size:.58rem}.audiences{grid-template-columns:1fr}.audiences__panel{min-height:23rem;padding:2.5rem 1.5rem}.audiences__panel h2{font-size:clamp(2.5rem,10vw,4rem)}.section-heading,.materials-preview__inner,.closing__inner{grid-template-columns:1fr;gap:1.5rem}.section-heading h2,.materials-preview h2{font-size:clamp(2.8rem,12vw,4.6rem)}.project-preview-grid{grid-template-columns:1fr 1fr;gap:1rem}.preview-card:last-child{display:none}.preview-card__image{aspect-ratio:.95}.preview-card__caption h3{font-size:.95rem}.materials-preview{padding:4rem 0}.closing{padding:4rem 0}.closing h2{font-size:clamp(3.5rem,14vw,5.5rem)}}
+@media(max-width:760px){.testimonials__heading{align-items:flex-start;flex-direction:column}.testimonial-grid{grid-template-columns:1fr}.testimonial-card{min-height:0}.testimonial-card blockquote{font-size:1.2rem}.trust-strip__inner{grid-template-columns:1fr 1fr;gap:.8rem 1rem;padding-block:1rem}.trust-strip__inner>span,.trust-strip__inner>a{font-size:.58rem}.audiences{grid-template-columns:1fr}.audiences__panel{min-height:23rem;padding:2.5rem 1.5rem}.audiences__panel h2{font-size:clamp(2.5rem,10vw,4rem)}.section-heading,.materials-preview__inner,.closing__inner{grid-template-columns:1fr;gap:1.5rem}.section-heading h2,.materials-preview h2{font-size:clamp(2.8rem,12vw,4.6rem)}.project-preview-grid{grid-template-columns:1fr 1fr;gap:1rem}.preview-card:last-child{display:none}.preview-card__image{aspect-ratio:.95}.preview-card__caption h3{font-size:.95rem}.materials-preview{padding:4rem 0}.closing{padding:4rem 0}.closing h2{font-size:clamp(3.5rem,14vw,5.5rem)}}
 @media(max-width:390px){.trust-strip__inner{grid-template-columns:1fr}.project-preview-grid{grid-template-columns:1fr}.preview-card:last-child{display:block}.preview-card__image{aspect-ratio:1.15}}
 @media(prefers-reduced-motion:reduce){.preview-card__image img{transition:none}}
