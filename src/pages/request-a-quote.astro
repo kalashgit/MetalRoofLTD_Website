@@ -95,7 +95,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       "", "I can attach drawings or photographs to this email before sending.",
     ];
     const subject = "Project enquiry — Metal Roof Ltd";
-    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\\n"))}`;
+    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     if (status) status.textContent = "Your email draft is being opened. Review the details, attach any drawings and send it from your email application.";
     window.location.href = mailto;
   });
