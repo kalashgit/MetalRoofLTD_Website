@@ -39,7 +39,7 @@ const next = projects[(index + 1) % projects.length];
           <p>{project.summary}</p>
           <p>This project is part of the Metal Roof Ltd portfolio. The details shown here are limited to the information currently available for this project; no unverified measurements, costs or performance claims have been added.</p>
           <a class="project-detail__source" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">Browse Metal Roof Ltd's original portfolio <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
-          <div class="project-detail__cta"><p>Discuss a similar roofing or cladding requirement.</p><Button href={project.category === "Cladding" ? "/request-a-quote/" : "/request-a-quote/?material=" + (project.category === "Zinc" ? "zinc" : "aluminium")} variant="accent">Discuss Your Project</Button></div>
+          <div class="project-detail__cta"><p>Discuss a similar roofing or cladding requirement.</p><Button href={project.category === "Cladding" ? "/request-a-quote/" : "/request-a-quote/?material=" + (project.category === "Zinc" ? "zinc" : project.category === "Copper" ? "copper" : project.category === "Aluminium" ? "aluminium" : "stainless-steel")} variant="accent">Discuss Your Project</Button></div>
         </div>
       </div>
     </section>
