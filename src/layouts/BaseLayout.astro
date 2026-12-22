@@ -83,7 +83,7 @@ const structuredData = {
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <aside class="top-cta" aria-label="Project enquiry">
-    <p>Planning a metal roofing or cladding project?</p>
+    <p><span class="top-cta__desktop">Planning a metal roofing or cladding project?</span><span class="top-cta__mobile">Planning a project?</span></p>
     <a href="/request-a-quote/">Start a conversation <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
   </aside>
   <SiteHeader />
@@ -96,7 +96,7 @@ const structuredData = {
   <script>import "../scripts/animations";</script>
   <style>
     .top-cta{position:relative;z-index:50;display:flex;min-height:2.65rem;align-items:center;justify-content:center;gap:.8rem;padding:.45rem 1rem;background:var(--color-accent);color:#101010;text-align:center}
-    .top-cta p{margin:0;font-size:.68rem;font-weight:750;letter-spacing:.025em}
+    .top-cta p{margin:0;font-size:.68rem;font-weight:750;letter-spacing:.025em}.top-cta__mobile{display:none}
     .top-cta a{display:inline-flex;align-items:center;gap:.5rem;padding-left:.8rem;border-left:1px solid rgba(0,0,0,.35);font-size:.64rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
     .top-cta svg{width:.9rem;height:.9rem;fill:none;stroke:currentColor;stroke-width:1.7}
     .mobile-conversion{display:none}
@@ -112,7 +112,7 @@ const structuredData = {
       .mobile-conversion a:last-child{background:var(--color-accent);color:var(--color-ink)}
       .mobile-conversion a:focus-visible{outline-offset:-4px}
     }
-    @media(max-width:390px){.top-cta{gap:.35rem}.top-cta p{font-size:.52rem}.top-cta a{font-size:.48rem;padding-left:.4rem}}
+    @media(max-width:390px){.top-cta{gap:.35rem}.top-cta p{font-size:.58rem}.top-cta a{font-size:.5rem;padding-left:.4rem}}
   </style>
 </body>
 </html>
