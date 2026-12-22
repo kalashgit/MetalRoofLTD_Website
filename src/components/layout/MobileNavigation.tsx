@@ -18,16 +18,16 @@ export default function MobileNavigation() {
         <nav aria-label="Mobile navigation">
           {links.map((link, index) => (
             <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              <span className="mobile-nav__number">0{index + 1}</span><span>{link.label}</span><span aria-hidden="true">↗</span>
+              <span className="mobile-nav__number">0{index + 1}</span><span>{link.label}</span><svg className="mobile-nav__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square"/></svg>
             </a>
           ))}
-          <a className="mobile-nav__quote" href="/request-a-quote/" onClick={() => setOpen(false)}>Request a Quote <span aria-hidden="true">↗</span></a>
+          <a className="mobile-nav__quote" href="/request-a-quote/" onClick={() => setOpen(false)}>Request a Quote <svg className="mobile-nav__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square"/></svg></a>
         </nav>
       </div>
       <style>{`
         .mobile-nav{display:none}
         .mobile-nav__toggle{position:relative;z-index:52;display:flex;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:white;cursor:pointer}
-        .mobile-nav__toggle span{width:17px;height:1px;background:currentColor}
+        .mobile-nav__toggle span{width:17px;height:1px;background:currentColor}.mobile-nav__arrow{width:1rem;height:1rem;flex:none;color:currentColor}.mobile-nav__toggle:focus-visible,.mobile-nav__panel a:focus-visible{outline:2px solid #d5bd8d;outline-offset:5px}
         .mobile-nav__panel{position:fixed;z-index:50;inset:0;display:grid;align-content:center;padding:6rem var(--page-gutter) 3rem;background:var(--color-ink);color:white}
         .mobile-nav__panel[hidden]{display:none}
         .mobile-nav__panel nav{display:grid}
