@@ -8,15 +8,23 @@ const links = [
 ];
 
 export default function MobileNavigation() {
-  const [open, setOpen] = useState(false);\n  const toggleRef = useRef<HTMLButtonElement>(null);\n  const panelRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const focusable = () => Array.from(
-      panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [],
-    );
+
+    const focusable = () =>
+      Array.from(
+        panelRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      );
+
     focusable()[0]?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -26,11 +34,15 @@ export default function MobileNavigation() {
         toggleRef.current?.focus();
         return;
       }
+
       if (event.key !== "Tab") return;
+
       const items = focusable();
       if (!items.length) return;
+
       const first = items[0];
       const last = items[items.length - 1];
+
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -41,6 +53,7 @@ export default function MobileNavigation() {
     };
 
     document.addEventListener("keydown", handleKeyDown);
+
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
@@ -50,22 +63,48 @@ export default function MobileNavigation() {
 
   return (
     <div className="mobile-nav">
-      <button ref={toggleRef} className="mobile-nav__toggle" type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen((value) => !value)}>
+      <button
+        ref={toggleRef}
+        className="mobile-nav__toggle"
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        aria-label={open ? "Close navigation" : "Open navigation"}
+        onClick={() => setOpen((value) => !value)}
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           {open ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M3 7h18M3 17h18" />}
         </svg>
       </button>
-      <div ref={panelRef} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Main navigation" className={"mobile-nav__panel " + (open ? "is-open" : "")} hidden={!open}>
+
+      <div
+        ref={panelRef}
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Main navigation"
+        className={"mobile-nav__panel " + (open ? "is-open" : "")}
+        hidden={!open}
+      >
         <nav aria-label="Mobile navigation">
           {links.map((link, index) => (
             <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              <span className="mobile-nav__number">0{index + 1}</span><span>{link.label}</span>
-              <svg className="mobile-nav__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square"/></svg>
+              <span className="mobile-nav__number">0{index + 1}</span>
+              <span>{link.label}</span>
+              <svg className="mobile-nav__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M4 16 16 4M6 4h10v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
+              </svg>
             </a>
           ))}
-          <a className="mobile-nav__quote" href="/request-a-quote/" onClick={() => setOpen(false)}>Request a Quote <svg className="mobile-nav__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square"/></svg></a>
+          <a className="mobile-nav__quote" href="/request-a-quote/" onClick={() => setOpen(false)}>
+            Request a Quote
+            <svg className="mobile-nav__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="M4 16 16 4M6 4h10v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
+            </svg>
+          </a>
         </nav>
       </div>
+
       <style>{`
         .mobile-nav{display:none}
         .mobile-nav__toggle{position:relative;z-index:52;display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:var(--color-accent);color:var(--color-ink);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
