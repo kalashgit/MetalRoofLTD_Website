@@ -1,0 +1,27 @@
+---
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand"><a class="site-footer__wordmark" href="/">METAL<span>ROOF</span></a><p>Architectural metal roofing<br />and cladding.</p></div>
+      <div><h2>Services</h2><ul><li><a href="/materials/#zinc">Zinc</a></li><li><a href="/materials/#copper">Copper</a></li><li><a href="/materials/#aluminium">Aluminium</a></li><li><a href="/materials/#stainless-steel">Stainless steel</a></li><li><a href="/materials/#cladding">Cladding</a></li></ul></div>
+      <div><h2>Service Areas</h2><ul><li>Kent</li><li>Sussex</li><li>Surrey</li><li>London</li></ul></div>
+      <div><h2>Direct Contact</h2><ul><li><a href="tel:+441227711860">01227 711860</a></li><li><a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a></li><li class="site-footer__address">Unit F &amp; G, Goose Farm,<br />Shalloak Road, Broad Oak,<br />Canterbury, Kent, CT2 0PR</li></ul></div>
+    </div>
+    <div class="site-footer__bottom"><span>© {year} Metal Roof Ltd · Company No. 06366782</span><span>Architectural metalwork · Kent &amp; South East</span></div>
+  </div>
+</footer>
+<style>
+.site-footer{padding:5rem 0 1.5rem;background:var(--color-ink);color:var(--color-limestone)}
+.site-footer__top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:3rem;padding-bottom:4rem}
+.site-footer__wordmark{font-size:1.5rem;font-weight:750;letter-spacing:.08em}.site-footer__wordmark span{font-weight:350}
+.site-footer__brand p{color:#a9aaa5;font-family:var(--font-display);font-size:1.25rem;line-height:1.25}
+.site-footer h2{margin:0 0 1.25rem;color:#aaa99f;font-size:.62rem;font-weight:650;letter-spacing:.17em;text-transform:uppercase}
+.site-footer ul{display:grid;gap:.75rem;margin:0;padding:0;list-style:none;color:#e0ded7;font-size:.8rem}
+.site-footer li a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.site-footer__address{color:#a9aaa5;line-height:1.6}
+.site-footer__bottom{display:flex;justify-content:space-between;gap:1rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.17);color:#a9aaa5;font-size:.62rem}
+@media(max-width:760px){.site-footer__top{grid-template-columns:1fr 1fr;gap:2.5rem 1.5rem}.site-footer__brand{grid-column:1/-1}.site-footer__bottom{flex-direction:column}}
+@media(max-width:420px){.site-footer__top{grid-template-columns:1fr}.site-footer__brand{grid-column:auto}}
+</style>

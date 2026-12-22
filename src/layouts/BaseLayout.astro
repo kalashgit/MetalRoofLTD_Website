@@ -1,0 +1,23 @@
+---
+import SiteHeader from "../components/layout/SiteHeader.astro";
+import SiteFooter from "../components/layout/SiteFooter.astro";
+import "../styles/global.css";
+interface Props { title?: string; description?: string; }
+const { title = "Metal Roof Ltd | Architectural Metal Roofing & Cladding", description = "Architectural metal roofing and cladding across Kent, Sussex, Surrey and London." } = Astro.props;
+const canonical = new URL(Astro.url.pathname, "https://metalroof.ltd.uk");
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#171a1b" /><meta name="description" content={description} />
+  <link rel="canonical" href={canonical} /><meta property="og:type" content="website" />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <SiteHeader /><main id="main-content"><slot /></main><SiteFooter />
+  <script>import "../scripts/animations";</script>
+</body>
+</html>
