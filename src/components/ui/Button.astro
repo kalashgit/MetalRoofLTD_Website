@@ -4,7 +4,7 @@ const { href, variant = "dark" } = Astro.props;
 ---
 <a class={"button button--" + variant} href={href}><span><slot /></span><svg class="button__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
 <style>
-.button{display:inline-flex;min-height:3.25rem;min-width:13.5rem;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem 1.15rem;border:1px solid transparent;border-radius:0;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast)}
+.button{display:inline-flex;min-height:3.25rem;min-width:13.5rem;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem 1.35rem;border:1px solid transparent;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast)}
 .button__arrow{width:1rem;height:1rem;flex:none;transition:transform var(--motion-fast) var(--ease-out)}
 .button:hover .button__arrow{transform:translate(2px,-2px)}
 .button--dark{background:var(--color-ink);color:var(--color-white);border-color:var(--color-ink)}
@@ -13,6 +13,8 @@ const { href, variant = "dark" } = Astro.props;
 .button--light:hover{background:#e8e8e8;border-color:#e8e8e8}
 .button--accent{background:var(--color-accent);color:var(--color-ink);border-color:var(--color-accent)}
 .button--accent:hover{background:#e9c300;border-color:#e9c300}
+.button:active{transform:translateY(1px)}
+.button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
 .button--outline{background:transparent;border-color:currentColor;color:inherit}
 .button--outline:hover{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-ink)}
 .button:focus-visible{outline:3px solid var(--color-accent);outline-offset:4px}
