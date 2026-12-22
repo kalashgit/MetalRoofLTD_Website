@@ -10,7 +10,7 @@ const canonical = new URL(Astro.url.pathname, "https://metalroof.ltd.uk");
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#202526" /><meta name="description" content={description} />
+  <meta name="theme-color" content="#0A0A0A" /><meta name="description" content={description} />
   <link rel="canonical" href={canonical} /><meta property="og:type" content="website" />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} />
   <title>{title}</title>
@@ -30,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, "https://metalroof.ltd.uk");
       body{padding-bottom:calc(4.2rem + env(safe-area-inset-bottom))}
       .mobile-conversion{position:fixed;z-index:45;right:0;bottom:0;left:0;display:grid;grid-template-columns:.75fr 1.25fr;gap:1px;padding:0 0 env(safe-area-inset-bottom);background:var(--color-graphite);border-top:1px solid rgba(255,255,255,.2)}
       .mobile-conversion a{display:flex;min-height:3.65rem;align-items:center;justify-content:center;gap:.8rem;background:var(--color-graphite);color:var(--color-paper);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-      .mobile-conversion a:last-child{background:var(--color-paper);color:var(--color-ink)}
+      .mobile-conversion a:last-child{background:var(--color-accent);color:var(--color-ink)}
       .mobile-conversion a:focus-visible{outline-offset:-4px}
     }
   </style>
