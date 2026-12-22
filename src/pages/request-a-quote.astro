@@ -124,6 +124,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     return true;
   };
 
+  const requestedLocation = new URLSearchParams(window.location.search).get("location");
+  const locationInput = form?.elements.namedItem("Project location");
+  if (locationInput instanceof HTMLInputElement && requestedLocation) {
+    const locationNames: Record<string, string> = { kent: "Kent", sussex: "Sussex", surrey: "Surrey", london: "London" };
+    locationInput.value = locationNames[requestedLocation.toLowerCase()] ?? "";
+  }
+
   const materialSelect = form?.elements.namedItem("Material");
   if (form && materialSelect instanceof HTMLSelectElement) {
     const requestedMaterial = new URLSearchParams(window.location.search).get("material");
