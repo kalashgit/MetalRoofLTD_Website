@@ -16,7 +16,7 @@ import { projects } from "../../data/projects";
       {projects.map((project,index)=><article class="project-card" data-category={project.category} data-cladding={project.title.toLowerCase().includes("cladding") ? "true" : "false"}>
         <a href={"/projects/"+project.slug+"/"} aria-label={"View project: "+project.title}>
           <div class="project-card__image-wrap"><img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" /><span class="project-card__index">{String(index+1).padStart(2,"0")}</span></div>
-          <div class="project-card__caption"><div><p class="project-card__place">{project.location}</p><h2>{project.title}</h2><p class="project-card__material">{project.material}</p></div><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></div>
+          <div class="project-card__caption"><div><p class="project-card__place">{project.location}</p><h2>{project.title}</h2><p class="project-card__material">{project.material}{project.completionYear ? " · " + project.completionYear : ""}</p>{project.system && <p class="project-card__system">{project.system}</p>}</div><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></div>
         </a>
       </article>)}
     </div>
@@ -61,7 +61,7 @@ import { projects } from "../../data/projects";
 .project-card__caption h2{margin:.3rem 0;font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,2rem);font-weight:800;line-height:1.15}
 .project-card__caption svg{width:1.1rem;height:1.1rem;flex:none;fill:none;stroke:#111;stroke-width:1.6}
 .project-card__place,.project-card__material{margin:0;color:#555;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.project-card__material{color:#111}.portfolio__empty{padding:2rem 0;color:#444}
+.project-card__material{color:#111}.project-card__system{margin:.35rem 0 0;color:#666;font-size:.68rem;line-height:1.55}.portfolio__empty{padding:2rem 0;color:#444}
 .portfolio-cta{padding:6rem 0;background:var(--color-accent);color:#111}
 .portfolio-cta__inner{display:flex;align-items:end;justify-content:space-between;gap:3rem}
 .portfolio-cta h2{margin:1.5rem 0 0;font-size:clamp(3rem,6vw,6rem)}.portfolio-cta h2 em{color:#333}
