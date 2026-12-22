@@ -71,7 +71,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <label class="field field--upload">
               <span>Drawings or project files (optional)</span>
               <input id="project-files" name="Project files" type="file" accept=".pdf,.dwg,application/pdf,application/acad" multiple aria-describedby="upload-help upload-list" />
-              <span id="upload-help" class="field__hint">PDF or DWG files, up to 15 MB each. Files are not uploaded by this website; you will attach them to your email draft manually.</span>
+              <span id="upload-help" class="field__hint">Up to 5 PDF or DWG files, 15 MB each. Files are not uploaded by this website; you will attach them to your email draft manually.</span>
               <span id="upload-list" class="upload-list" aria-live="polite">No files selected.</span>
             </label>
             <label class="consent"><input type="checkbox" name="Permission to reply" value="Yes" required /><span>I agree that Metal Roof Ltd may use these details to respond to this project enquiry. Read the <a href="/privacy/">privacy notice</a>. *</span></label>
@@ -146,10 +146,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   fileInput?.addEventListener("change", () => {
     const files = Array.from(fileInput.files ?? []);
     const invalid = files.find((file) => !/\.(pdf|dwg)$/i.test(file.name) || file.size > 15 * 1024 * 1024);
-    if (invalid) {
+    if (files.length > 5 || invalid) {
       fileInput.value = "";
-      if (uploadList) uploadList.textContent = "Choose PDF or DWG files up to 15 MB each. No file was retained.";
-      if (status) status.textContent = "One of the selected files is not supported or exceeds 15 MB.";
+      if (uploadList) uploadList.textContent = "Choose up to 5 PDF or DWG files, each no larger than 15 MB. No file was retained.";
+      if (status) status.textContent = files.length > 5 ? "Select no more than 5 files." : "One of the selected files is not supported or exceeds 15 MB.";
       return;
     }
     if (uploadList) uploadList.textContent = files.length ? "Selected: " + files.map((file) => file.name).join(", ") : "No files selected.";
