@@ -19,7 +19,7 @@ export const projects: MetalRoofProject[] = [
     material: "Cladding system",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2026/06/HallwoodHouse-externals-16-scaled.jpg",
     imageAlt: "Exterior view of the apartment block in Chatham featured in the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/news/full-vertical-cladding-system-on-new-apartment-block-chatham",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A vertical cladding project on a new apartment block. The published portfolio listing identifies the project in Chatham.",
   },
   {
@@ -30,7 +30,7 @@ export const projects: MetalRoofProject[] = [
     material: "Aluminium",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2024/10/TWWind_top.jpg",
     imageAlt: "Aluminium cladding project in Tunbridge Wells shown in the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/news/aluminium-cladding-in-tunbridge-wells-kent",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "An aluminium cladding project listed by Metal Roof Ltd in Tunbridge Wells, Kent.",
   },
   {
@@ -41,7 +41,7 @@ export const projects: MetalRoofProject[] = [
     material: "Rheinzink",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2024/07/HorEco_lge.jpg",
     imageAlt: "Rheinzink eco lodges at a hotel in Horsham",
-    sourceUrl: "https://metalroof.ltd.uk/news/rheinzink-eco-lodges-at-horsham-hotel",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A hotel eco-lodge project featuring Rheinzink, as identified in the company's published project title.",
   },
   {
@@ -52,7 +52,7 @@ export const projects: MetalRoofProject[] = [
     material: "Zinc",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2024/06/EChis_5.jpg",
     imageAlt: "Compact house with zinc roofing in Eastbourne",
-    sourceUrl: "https://metalroof.ltd.uk/featured/small-zinc-roof-in-eastbourne",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A compact house roofing project in Eastbourne, listed by Metal Roof Ltd as a zinc roof.",
   },
   {
@@ -63,7 +63,7 @@ export const projects: MetalRoofProject[] = [
     material: "Zinc",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2023/04/Bole_7-e1682606555895.jpg",
     imageAlt: "Zinc cladding on a new storey in Rochester, Kent",
-    sourceUrl: "https://metalroof.ltd.uk/news/rochester-kent-new-storey-clad-in-zinc",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A new-storey project in Rochester, Kent, described in the published portfolio as zinc cladding.",
   },
   {
@@ -74,7 +74,7 @@ export const projects: MetalRoofProject[] = [
     material: "VM Anthra zinc",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2022/05/Bin_lge.jpg",
     imageAlt: "VM Anthra zinc roofing and cladding at a house in Chailey, Sussex",
-    sourceUrl: "https://metalroof.ltd.uk/news/vm-anthra-zinc-to-chailey-sussex-house",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A house project in Chailey, Sussex, identified by Metal Roof Ltd as VM Anthra zinc.",
   },
   {
@@ -85,7 +85,7 @@ export const projects: MetalRoofProject[] = [
     material: "VM Anthra zinc",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2022/04/Bla_lge.jpg",
     imageAlt: "VM Anthra zinc project at a new house and garage in Blackboys, East Sussex",
-    sourceUrl: "https://metalroof.ltd.uk/news/new-house-garage-in-blackboys-east-sussex",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A new house and garage project in Blackboys, East Sussex, listed as VM Anthra zinc.",
   },
   {
@@ -96,7 +96,7 @@ export const projects: MetalRoofProject[] = [
     material: "Natural zinc",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2020/07/WhitsSS_lge.jpg",
     imageAlt: "Natural zinc project at seaside flats in Whitstable, Kent",
-    sourceUrl: "https://metalroof.ltd.uk/news/natural-zinc-to-whitstable",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A seaside flats project in Whitstable, Kent, identified in the portfolio as natural zinc.",
   },
   {
@@ -107,7 +107,7 @@ export const projects: MetalRoofProject[] = [
     material: "elZinc Rainbow Brown",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2018/10/Thirl_lge-scaled.jpg",
     imageAlt: "elZinc Rainbow Brown project image from the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/featured/elzinc-rainbow-brown-zinc",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A project featuring elZinc Rainbow Brown. The homepage portfolio listing does not state its location.",
   },
   {
@@ -118,7 +118,7 @@ export const projects: MetalRoofProject[] = [
     material: "VM Zinc",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2017/04/Elsd_lge.jpg",
     imageAlt: "VM Zinc Sinewave cladding project image from the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/news/vm-zinc-sinewave-cladding",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A cladding project identified in the published portfolio as VM Zinc Sinewave. The listing does not state its location.",
   },
 ];
