@@ -175,7 +175,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       "Please attach the listed files to this email before sending, if applicable.",
     ];
     const subject = "Project enquiry — Metal Roof Ltd";
-    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\\n"))}`;
+    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     if (status) status.textContent = "Your email draft is opening. The selected files are not attached automatically; attach them to the draft before sending.";
     window.location.href = mailto;
   });
