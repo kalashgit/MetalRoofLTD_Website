@@ -7,28 +7,36 @@ const heroImage = "https://metalroof.ltd.uk/wp-content/uploads/2026/06/HallwoodH
   <div class="hero__shade"></div>
   <div class="container hero__content">
     <p class="eyebrow hero__eyebrow" data-reveal>Architectural metal roofing &amp; cladding · Kent and the South East</p>
-    <h1 id="hero-title" class="display-heading hero__title" data-reveal>Architectural<br />metal roofing &amp;<br /><em>cladding.</em></h1>
-    <p class="hero__description" data-reveal>Metal Roof Ltd works with zinc, copper, aluminium and stainless steel roofing and cladding systems for residential and commercial projects across Kent and the South East.</p>
-    <div class="hero__actions" data-reveal><Button href="/request-a-quote/" variant="accent">Discuss Your Project</Button><a class="hero__secondary" href="/projects/">View Our Projects <svg class="icon-arrow" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    <h1 id="hero-title" class="display-heading hero__title" data-reveal>Metal roofing.<br /><em>Architectural cladding.</em></h1>
+    <p class="hero__description" data-reveal>Precision-finished zinc, copper, aluminium and stainless steel systems for buildings that demand more from their roofline and façade.</p>
+    <div class="hero__actions" data-reveal>
+      <Button href="/request-a-quote/" variant="accent">Discuss Your Project</Button>
+      <a class="hero__secondary" href="/projects/">Explore Our Work <svg class="icon-arrow" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+    <div class="hero__proof" aria-label="Company location and service area">
+      <span>Canterbury based</span><i aria-hidden="true"></i><span>Kent · Sussex · Surrey · London</span>
+    </div>
   </div>
-  <div class="hero__foot container"><span>METAL ROOF LTD — CANTERBURY, KENT</span><a href="#intro">EXPLORE THE COMPANY <span aria-hidden="true">↓</span></a></div>
+  <div class="hero__foot container"><span>METAL ROOF LTD — ARCHITECTURAL METALWORK</span><a href="#intro">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
 </section>
 <style>
-.hero{position:relative;display:flex;min-height:clamp(650px,88svh,900px);align-items:center;overflow:hidden;background:var(--color-graphite);color:#fff;isolation:isolate}
-.hero__image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.7) brightness(.78);transform:scale(1.015)}
-.hero__shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.75) 43%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,rgba(0,0,0,.7),transparent 38%)}
-.hero__content{position:relative;z-index:2;padding-top:8rem;padding-bottom:7rem}
-.hero__eyebrow{display:flex;align-items:center;gap:.7rem;margin:0 0 2rem;color:var(--color-accent)}
-.hero__eyebrow::before{width:1.8rem;height:2px;background:var(--color-accent);content:""}
-.hero__title{max-width:1000px;margin:0;font-size:clamp(3.8rem,8.5vw,8.8rem);line-height:.96}
-.hero__title em{color:var(--color-accent);font-weight:600}
-.hero__description{max-width:38rem;margin:2rem 0 2.4rem;color:rgba(255,255,255,.92);font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75}
-.hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:2rem}
-.hero__secondary{display:inline-flex;align-items:center;gap:1.2rem;color:white;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero{position:relative;display:grid;min-height:clamp(700px,calc(100svh - 2.65rem),980px);place-items:center;overflow:hidden;background:#090909;color:#fff;isolation:isolate;text-align:center}
+.hero__image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.76) brightness(.78);transform:scale(1.015)}
+.hero__shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.54) 0%,rgba(0,0,0,.34) 34%,rgba(0,0,0,.56) 72%,rgba(0,0,0,.78) 100%),linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,.18))}
+.hero__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;padding:7.5rem 1.5rem 8rem}
+.hero__eyebrow{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:0 0 1.65rem;color:var(--color-accent);font-size:.68rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.hero__eyebrow::before,.hero__eyebrow::after{width:1.6rem;height:2px;background:var(--color-accent);content:""}
+.hero__title{max-width:1100px;margin:0;font-size:clamp(3.6rem,8vw,8rem);line-height:.91;letter-spacing:-.055em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero__title em{display:inline-block;margin-top:.12em;color:var(--color-accent);font-style:normal;font-weight:700}
+.hero__description{max-width:42rem;margin:1.8rem auto 2rem;color:rgba(255,255,255,.96);font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.7;text-wrap:balance}
+.hero__actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2rem}
+.hero__secondary{display:inline-flex;align-items:center;gap:1rem;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .hero__secondary .icon-arrow{width:1rem;height:1rem;transition:transform .2s ease}.hero__secondary:hover .icon-arrow{transform:translate(3px,-3px)}
-.hero__foot{position:absolute;right:0;bottom:1.8rem;left:0;display:flex;justify-content:space-between;color:rgba(255,255,255,.78);font-size:.55rem;letter-spacing:.16em}
+.hero__proof{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:2.5rem;color:rgba(255,255,255,.9);font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.hero__proof i{width:4px;height:4px;border-radius:50%;background:var(--color-accent)}
+.hero__foot{position:absolute;right:0;bottom:1.7rem;left:0;display:flex;justify-content:space-between;color:rgba(255,255,255,.8);font-size:.55rem;letter-spacing:.16em}
 .hero__foot a span{margin-left:.7rem;color:var(--color-accent)}
-@media(max-width:760px){.hero{min-height:84svh}.hero__image{object-position:58% center}.hero__shade{background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.58)),linear-gradient(0deg,rgba(0,0,0,.76),transparent 58%)}.hero__title{font-size:clamp(2.55rem,10.5vw,4.3rem);letter-spacing:-.04em}.hero__content{padding-top:8rem;padding-bottom:6rem}.hero__foot{bottom:1.2rem;font-size:.48rem}}
-@media(max-width:390px){.hero__actions{align-items:flex-start;flex-direction:column;gap:1.3rem}.hero__foot{font-size:.42rem;letter-spacing:.1em}}
+@media(max-width:760px){.hero{min-height:calc(100svh - 2.65rem);min-height:max(690px,calc(100svh - 2.65rem))}.hero__image{object-position:58% center}.hero__shade{background:linear-gradient(180deg,rgba(0,0,0,.52),rgba(0,0,0,.46) 35%,rgba(0,0,0,.72) 100%)}.hero__content{padding:7rem 1.25rem 7rem}.hero__eyebrow{max-width:22rem;font-size:.57rem;line-height:1.6;letter-spacing:.11em}.hero__title{font-size:clamp(2.75rem,10vw,5rem);letter-spacing:-.05em}.hero__description{max-width:33rem;margin:1.5rem auto 1.8rem;font-size:.98rem}.hero__proof{flex-wrap:wrap;gap:.65rem;margin-top:2rem;font-size:.54rem}.hero__foot{bottom:1.1rem;font-size:.45rem;letter-spacing:.1em}}
+@media(max-width:390px){.hero__title{font-size:clamp(2.45rem,9.5vw,3.7rem)}.hero__actions{flex-direction:column;gap:1.2rem}.hero__foot{font-size:.4rem}}
 @media(prefers-reduced-motion:reduce){.hero__secondary .icon-arrow{transition:none}}
 </style>
