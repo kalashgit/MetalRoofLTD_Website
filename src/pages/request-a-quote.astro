@@ -99,16 +99,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   const progressFill = document.querySelector<HTMLElement>("#quote-progress-fill");
   const fileInput = document.querySelector<HTMLInputElement>("#project-files");
   const uploadList = document.querySelector<HTMLElement>("#upload-list");
-  let activeStep = 1;
-
-  const showStep = (step: number) => {
-    activeStep = step;
+  const showStep = (step: number, focusHeading = true) => {
     steps.forEach((section) => { section.hidden = Number(section.dataset.formStep) !== step; });
     if (stepLabel) stepLabel.textContent = step === 1 ? "Step 1 of 2 — Project details" : "Step 2 of 2 — Contact details";
     if (progressFill) progressFill.style.width = step === 1 ? "50%" : "100%";
     if (status) status.textContent = "";
     const heading = steps.find((section) => Number(section.dataset.formStep) === step)?.querySelector<HTMLElement>("h2, [id]");
-    heading?.focus({ preventScroll: true });
+    if (focusHeading) heading?.focus({ preventScroll: true });
   };
 
   const validateStep = (step: number) => {
@@ -178,7 +175,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     window.location.href = mailto;
   });
 
-  showStep(1);
+  showStep(1, false);
 </script>
 
 <style>
