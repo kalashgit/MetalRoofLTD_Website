@@ -34,7 +34,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <form id="project-enquiry" class="quote-form" novalidate>
           <section class="quote-step" data-form-step="1" aria-labelledby="quote-project-heading">
-            <div class="quote-form-heading"><span id="quote-project-heading">01 — PROJECT DETAILS</span><span>Tell us what you are planning</span></div>
+            <div class="quote-form-heading"><span id="quote-project-heading" tabindex="-1">01 — PROJECT DETAILS</span><span>Tell us what you are planning</span></div>
             <div class="form-grid">
               <label class="field"><span>Project type *</span>
                 <select name="Project type" required>
@@ -61,7 +61,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </section>
 
           <section class="quote-step" data-form-step="2" aria-labelledby="quote-contact-heading" hidden>
-            <div class="quote-form-heading"><span id="quote-contact-heading">02 — YOUR CONTACT DETAILS</span><span>Where should the reply go?</span></div>
+            <div class="quote-form-heading"><span id="quote-contact-heading" tabindex="-1">02 — YOUR CONTACT DETAILS</span><span>Where should the reply go?</span></div>
             <div class="form-grid">
               <label class="field"><span>Your name *</span><input name="Name" type="text" autocomplete="name" placeholder="Full name" required /></label>
               <label class="field"><span>Company</span><input name="Company" type="text" autocomplete="organization" placeholder="Company name (optional)" /></label>
