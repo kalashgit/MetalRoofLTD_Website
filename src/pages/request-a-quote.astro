@@ -10,7 +10,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <p class="eyebrow">Project enquiries / 05</p>
       <h1 class="display-heading">Tell us about<br /><em>your project.</em></h1>
       <p>Share the outline of your project and the team can review the scope, location and material requirements.</p>
-      <div class="quote-hero__contact"><span>Prefer to speak directly?</span><a href="tel:+441227711860">01227 711860 <span aria-hidden="true">↗</span></a></div>
+      <div class="quote-hero__contact"><span>Prefer to speak directly?</span><a href="tel:+441227711860">01227 711860 <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
     </div>
   </section>
 
@@ -60,7 +60,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
           <label class="consent"><input type="checkbox" name="Permission to reply" value="Yes" required /><span>I agree that Metal Roof Ltd may use these details to respond to this project enquiry. Read the <a href="/privacy/">privacy notice</a>. *</span></label>
           <div class="quote-submit">
-            <button type="submit">Prepare project enquiry <span aria-hidden="true">↗</span></button>
+            <button type="submit">Prepare project enquiry <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
             <p>Your email application will open with the details filled in. You can review the message and attach drawings or photographs before sending.</p>
           </div>
           <p class="form-fallback">If your email application does not open, send your enquiry to <a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a>.</p>
@@ -102,7 +102,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </script>
 
 <style>
-.quote-hero{padding:13rem 0 6rem;background:#252c2d;color:#f5f3ee}
+.quote-hero{padding:13rem 0 6rem;background:var(--color-ink-soft);color:#f5f3ee}
 .quote-hero h1{margin:2rem 0;font-size:clamp(4rem,10vw,9rem);line-height:.98}
 .quote-hero h1 em,.quote-aside h2 em{color:#c6bdad;font-weight:400}
 .quote-hero>.container>p:not(.eyebrow){max-width:36rem;color:#c4c6bf;line-height:1.8}
@@ -122,10 +122,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 .field input,.field select{min-height:3.2rem}.field textarea{min-height:9rem;resize:vertical;line-height:1.7}
 .field input::placeholder,.field textarea::placeholder{color:#969790}.field select:invalid{color:#85867f}
 .quote-form-heading--contact{margin-top:1rem}.consent{display:flex;align-items:flex-start;gap:.75rem;color:#656a65;font-size:.72rem;line-height:1.6}
-.consent input{width:1rem;height:1rem;flex-shrink:0;margin:.15rem 0 0;accent-color:#252c2d}.consent a{color:#252c2d;text-decoration:underline;text-underline-offset:3px}
-.quote-submit{display:grid;gap:.8rem;margin-top:.3rem}.quote-submit button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:4rem;padding:1rem 1.2rem;border:0;background:#252c2d;color:#fff;text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s ease}
+.consent input{width:1rem;height:1rem;flex-shrink:0;margin:.15rem 0 0;accent-color:var(--color-ink-soft)}.consent a{color:var(--color-ink-soft);text-decoration:underline;text-underline-offset:3px}
+.quote-submit{display:grid;gap:.8rem;margin-top:.3rem}.quote-submit button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:4rem;padding:1rem 1.2rem;border:0;background:var(--color-ink-soft);color:#fff;text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s ease}
 .quote-submit button:hover{background:#454e4b}.quote-submit button span{font-size:1rem}
-.quote-submit p,.form-fallback{margin:0;color:#777a73;font-size:.7rem;line-height:1.7}.form-fallback a{color:#252c2d;text-decoration:underline;text-underline-offset:3px}
+.quote-submit p,.form-fallback{margin:0;color:#777a73;font-size:.7rem;line-height:1.7}.form-fallback a{color:var(--color-ink-soft);text-decoration:underline;text-underline-offset:3px}
 .form-status{min-height:1.2rem;margin:0;color:#4f6257;font-size:.75rem}
 @media(max-width:900px){.quote-layout{grid-template-columns:1fr;gap:3.5rem}.quote-aside{position:static}.quote-aside__details{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.quote-aside__details p{font-size:.72rem}}
 @media(max-width:600px){.quote-section{padding:5rem 0}.quote-hero{padding:10rem 0 5rem}.quote-hero h1{font-size:clamp(3.6rem,15vw,5.8rem)}.quote-aside h2{font-size:clamp(3rem,13vw,4.7rem)}.quote-aside__details{grid-template-columns:1fr 1fr}.quote-aside__details>div:last-child{grid-column:1/-1}.form-grid{grid-template-columns:1fr;gap:1.2rem}.quote-form-heading{font-size:.52rem}.quote-form-heading span:last-child{max-width:45%;line-height:1.4}}
