@@ -8,7 +8,7 @@ import { projects } from "../../data/projects";
     <div class="portfolio__intro"><p class="eyebrow">Selected company projects</p><p>Project titles, locations and photography are taken from the company’s published portfolio. Open a project to see its details and the original source entry.</p></div>
     <div class="portfolio__filters" role="group" aria-label="Filter projects by material or scope">
       <button type="button" class="is-active" data-filter="all" aria-pressed="true">All <span>{projects.length}</span></button>
-      <button type="button" data-filter="Zinc" aria-pressed="false">Zinc</button>
+      <button type="button" data-filter="Zinc" aria-pressed="false">Zinc</button>\n      <button type="button" data-filter="Copper" aria-pressed="false">Copper</button>
       <button type="button" data-filter="Aluminium" aria-pressed="false">Aluminium</button>
       <button type="button" data-filter="Cladding" aria-pressed="false">Cladding</button>
     </div>
@@ -20,7 +20,7 @@ import { projects } from "../../data/projects";
         </a>
       </article>)}
     </div>
-    <p class="portfolio__empty" id="portfolio-empty" hidden>No published projects are currently listed under this filter.</p>
+    <p class="portfolio__empty" id="portfolio-empty" role="status" aria-live="polite" hidden>No published projects are currently listed under this filter.</p>
   </div></section>
   <section class="portfolio-cta"><div class="container portfolio-cta__inner"><div><p class="eyebrow">Your project</p><h2 class="display-heading">Let's make<br /><em>something lasting.</em></h2></div><a href="/request-a-quote/" class="portfolio-cta__link">Request a project quote <span aria-hidden="true">↗</span></a></div></section>
 </BaseLayout>
