@@ -23,6 +23,8 @@ const next = projects[(index + 1) % projects.length];
           <div><span>Location</span><strong>{project.location}</strong></div>
           <div><span>Material / scope</span><strong>{project.material}</strong></div>
           <div><span>Category</span><strong>{project.category}</strong></div>
+          {project.system && <div><span>System / scope</span><strong>{project.system}</strong></div>}
+          {project.completionYear && <div><span>Completion</span><strong>{project.completionYear}</strong></div>}
         </div>
       </div>
     </header>
@@ -53,7 +55,7 @@ const next = projects[(index + 1) % projects.length];
 .project-detail__back{display:inline-flex;margin-bottom:3.5rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,.55);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .project-detail__hero .eyebrow{color:var(--color-accent)}
 .project-detail__hero h1{max-width:1050px;margin:1.5rem 0 3rem;font-size:clamp(3rem,7.8vw,7.5rem);line-height:.98}
-.project-detail__meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;max-width:850px;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.28)}
+.project-detail__meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1.5rem;max-width:1050px;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.28)}
 .project-detail__meta>div{display:grid;gap:.4rem}.project-detail__meta span{color:#c8c8c8;font-size:.58rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 .project-detail__meta strong{color:#fff;font-family:var(--font-display);font-size:.95rem;font-weight:700}
 .project-detail__image{margin:0;background:#e8e8e8}
