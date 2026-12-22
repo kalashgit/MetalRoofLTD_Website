@@ -80,6 +80,10 @@ const structuredData = {
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside class="top-cta" aria-label="Project enquiry">
+    <p>Planning a metal roofing or cladding project?</p>
+    <a href="/request-a-quote/">Start a conversation <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
+  </aside>
   <SiteHeader />
   <main id="main-content"><slot /></main>
   <SiteFooter />
@@ -89,15 +93,24 @@ const structuredData = {
   </nav>
   <script>import "../scripts/animations";</script>
   <style>
+    .top-cta{position:relative;z-index:50;display:flex;min-height:2.65rem;align-items:center;justify-content:center;gap:.8rem;padding:.45rem 1rem;background:var(--color-accent);color:#101010;text-align:center}
+    .top-cta p{margin:0;font-size:.68rem;font-weight:750;letter-spacing:.025em}
+    .top-cta a{display:inline-flex;align-items:center;gap:.5rem;padding-left:.8rem;border-left:1px solid rgba(0,0,0,.35);font-size:.64rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+    .top-cta svg{width:.9rem;height:.9rem;fill:none;stroke:currentColor;stroke-width:1.7}
     .mobile-conversion{display:none}
     .mobile-conversion svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.6}
     @media(max-width:760px){
+      .top-cta{min-height:2.65rem;gap:.55rem;padding:.45rem .65rem}
+      .top-cta p{font-size:.58rem}
+      .top-cta a{gap:.25rem;padding-left:.55rem;font-size:.53rem;white-space:nowrap}
+      .top-cta svg{width:.75rem;height:.75rem}
       body{padding-bottom:calc(4.2rem + env(safe-area-inset-bottom))}
       .mobile-conversion{position:fixed;z-index:45;right:0;bottom:0;left:0;display:grid;grid-template-columns:.75fr 1.25fr;gap:1px;padding:0 0 env(safe-area-inset-bottom);background:var(--color-graphite);border-top:1px solid rgba(255,255,255,.2)}
       .mobile-conversion a{display:flex;min-height:3.65rem;align-items:center;justify-content:center;gap:.8rem;background:var(--color-graphite);color:var(--color-paper);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
       .mobile-conversion a:last-child{background:var(--color-accent);color:var(--color-ink)}
       .mobile-conversion a:focus-visible{outline-offset:-4px}
     }
+    @media(max-width:390px){.top-cta{gap:.35rem}.top-cta p{font-size:.52rem}.top-cta a{font-size:.48rem;padding-left:.4rem}}
   </style>
 </body>
 </html>
