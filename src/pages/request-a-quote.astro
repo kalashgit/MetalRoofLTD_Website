@@ -28,42 +28,62 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </aside>
 
       <div class="quote-form-wrap">
-        <div class="quote-form-heading"><span>01 — PROJECT DETAILS</span><span>All fields marked * are required</span></div>
-        <form id="project-enquiry" class="quote-form">
-          <div class="form-grid">
-            <label class="field"><span>Project type *</span>
-              <select name="Project type" required>
-                <option value="" selected disabled>Select project type</option>
-                <option>New build</option><option>Refurbishment / renovation</option><option>Roof replacement</option><option>Roofing and cladding</option><option>Commercial / industrial</option><option>Other / not sure yet</option>
-              </select>
-            </label>
-            <label class="field"><span>Material of interest</span>
-              <select name="Material">
-                <option value="Not yet decided" selected>Not yet decided</option><option value="Zinc">Zinc</option><option value="Copper">Copper</option><option value="Aluminium">Aluminium</option><option value="Stainless steel">Stainless steel</option><option value="Open to recommendation">Open to recommendation</option>
-              </select>
-            </label>
-            <label class="field"><span>Project location / postcode *</span><input name="Project location" type="text" autocomplete="postal-code" placeholder="Town, county or postcode" required /></label>
-            <label class="field"><span>Expected project timing</span>
-              <select name="Project timing">
-                <option value="Not confirmed" selected>Not confirmed</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>12+ months</option>
-              </select>
-            </label>
-          </div>
-          <label class="field"><span>Project scope (optional)</span><textarea name="Project scope" rows="3" placeholder="Optional: building type, approximate scale, current stage or anything else useful."></textarea></label>
+        <div class="quote-progress" aria-live="polite">
+          <span id="quote-step-label">Step 1 of 2 — Project details</span>
+          <div class="quote-progress__track" aria-hidden="true"><span id="quote-progress-fill"></span></div>
+        </div>
+        <form id="project-enquiry" class="quote-form" novalidate>
+          <section class="quote-step" data-form-step="1" aria-labelledby="quote-project-heading">
+            <div class="quote-form-heading"><span id="quote-project-heading">01 — PROJECT DETAILS</span><span>Tell us what you are planning</span></div>
+            <div class="form-grid">
+              <label class="field"><span>Project type *</span>
+                <select name="Project type" required>
+                  <option value="" selected disabled>Select project type</option>
+                  <option>New build</option><option>Refurbishment / renovation</option><option>Roof replacement</option><option>Roofing and cladding</option><option>Commercial / industrial</option><option>Other / not sure yet</option>
+                </select>
+              </label>
+              <label class="field"><span>Material of interest</span>
+                <select name="Material">
+                  <option value="Not yet decided" selected>Not yet decided</option><option value="Zinc">Zinc</option><option value="Copper">Copper</option><option value="Aluminium">Aluminium</option><option value="Stainless steel">Stainless steel</option><option value="Open to recommendation">Open to recommendation</option>
+                </select>
+              </label>
+              <label class="field"><span>Project location / postcode *</span><input name="Project location" type="text" autocomplete="postal-code" placeholder="Town, county or postcode" required /></label>
+              <label class="field"><span>Expected project timing</span>
+                <select name="Project timing">
+                  <option value="Not confirmed" selected>Not confirmed</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>12+ months</option>
+                </select>
+              </label>
+            </div>
+            <label class="field"><span>Project scope (optional)</span><textarea name="Project scope" rows="3" placeholder="Building type, approximate scale, current stage or anything else useful."></textarea></label>
+            <div class="quote-step__actions quote-step__actions--end">
+              <button class="quote-next" type="button" data-next-step>Continue to contact details <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
 
-          <div class="quote-form-heading quote-form-heading--contact"><span>02 — YOUR CONTACT DETAILS</span></div>
-          <div class="form-grid">
-            <label class="field"><span>Your name *</span><input name="Name" type="text" autocomplete="name" placeholder="Full name" required /></label>
-            <label class="field"><span>Company</span><input name="Company" type="text" autocomplete="organization" placeholder="Company name (optional)" /></label>
-            <label class="field"><span>Email address *</span><input name="Reply email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
-            <label class="field"><span>Telephone</span><input name="Telephone" type="tel" autocomplete="tel" placeholder="Contact number (optional)" /></label>
-          </div>
-          <label class="consent"><input type="checkbox" name="Permission to reply" value="Yes" required /><span>I agree that Metal Roof Ltd may use these details to respond to this project enquiry. Read the <a href="/privacy/">privacy notice</a>. *</span></label>
-          <div class="quote-submit">
-            <button type="submit">Prepare project enquiry <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
-            <p>Your email application will open with the details filled in. You can review the message and attach drawings or photographs before sending.</p>
-          </div>
-          <p class="form-fallback">If your email application does not open, send your enquiry to <a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a>.</p>
+          <section class="quote-step" data-form-step="2" aria-labelledby="quote-contact-heading" hidden>
+            <div class="quote-form-heading"><span id="quote-contact-heading">02 — YOUR CONTACT DETAILS</span><span>Where should the reply go?</span></div>
+            <div class="form-grid">
+              <label class="field"><span>Your name *</span><input name="Name" type="text" autocomplete="name" placeholder="Full name" required /></label>
+              <label class="field"><span>Company</span><input name="Company" type="text" autocomplete="organization" placeholder="Company name (optional)" /></label>
+              <label class="field"><span>Email address *</span><input name="Reply email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
+              <label class="field"><span>Telephone</span><input name="Telephone" type="tel" autocomplete="tel" placeholder="Contact number (optional)" /></label>
+            </div>
+            <label class="field field--upload">
+              <span>Drawings or project files (optional)</span>
+              <input id="project-files" name="Project files" type="file" accept=".pdf,.dwg,application/pdf,application/acad" multiple aria-describedby="upload-help upload-list" />
+              <span id="upload-help" class="field__hint">PDF or DWG files, up to 15 MB each. Files are not uploaded by this website; you will attach them to your email draft manually.</span>
+              <span id="upload-list" class="upload-list" aria-live="polite">No files selected.</span>
+            </label>
+            <label class="consent"><input type="checkbox" name="Permission to reply" value="Yes" required /><span>I agree that Metal Roof Ltd may use these details to respond to this project enquiry. Read the <a href="/privacy/">privacy notice</a>. *</span></label>
+            <div class="quote-step__actions">
+              <button class="quote-back" type="button" data-previous-step>← Back</button>
+              <div class="quote-submit">
+                <button type="submit">Prepare project enquiry <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+                <p>Your email application will open with the details. Review the draft, attach any selected files, then send it yourself.</p>
+              </div>
+            </div>
+            <p class="form-fallback">If your email application does not open, send your enquiry to <a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a>.</p>
+          </section>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -74,8 +94,37 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <script>
   const form = document.querySelector<HTMLFormElement>("#project-enquiry");
   const status = document.querySelector<HTMLElement>("#form-status");
-  const materialSelect = form?.elements.namedItem("Material");
+  const steps = Array.from(document.querySelectorAll<HTMLElement>("[data-form-step]"));
+  const stepLabel = document.querySelector<HTMLElement>("#quote-step-label");
+  const progressFill = document.querySelector<HTMLElement>("#quote-progress-fill");
+  const fileInput = document.querySelector<HTMLInputElement>("#project-files");
+  const uploadList = document.querySelector<HTMLElement>("#upload-list");
+  let activeStep = 1;
 
+  const showStep = (step: number) => {
+    activeStep = step;
+    steps.forEach((section) => { section.hidden = Number(section.dataset.formStep) !== step; });
+    if (stepLabel) stepLabel.textContent = step === 1 ? "Step 1 of 2 — Project details" : "Step 2 of 2 — Contact details";
+    if (progressFill) progressFill.style.width = step === 1 ? "50%" : "100%";
+    if (status) status.textContent = "";
+    const heading = steps.find((section) => Number(section.dataset.formStep) === step)?.querySelector<HTMLElement>("h2, [id]");
+    heading?.focus({ preventScroll: true });
+  };
+
+  const validateStep = (step: number) => {
+    const section = steps.find((item) => Number(item.dataset.formStep) === step);
+    if (!section) return false;
+    const invalid = Array.from(section.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea"))
+      .find((field) => !field.checkValidity());
+    if (invalid) {
+      invalid.reportValidity();
+      invalid.focus();
+      return false;
+    }
+    return true;
+  };
+
+  const materialSelect = form?.elements.namedItem("Material");
   if (form && materialSelect instanceof HTMLSelectElement) {
     const requestedMaterial = new URLSearchParams(window.location.search).get("material");
     const materialOptions: Record<string, string> = {
@@ -85,20 +134,44 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     if (selectedMaterial) materialSelect.value = selectedMaterial;
   }
 
+  document.querySelector<HTMLButtonElement>("[data-next-step]")?.addEventListener("click", () => {
+    if (validateStep(1)) showStep(2);
+  });
+  document.querySelector<HTMLButtonElement>("[data-previous-step]")?.addEventListener("click", () => showStep(1));
+
+  fileInput?.addEventListener("change", () => {
+    const files = Array.from(fileInput.files ?? []);
+    const invalid = files.find((file) => !/\.(pdf|dwg)$/i.test(file.name) || file.size > 15 * 1024 * 1024);
+    if (invalid) {
+      fileInput.value = "";
+      if (uploadList) uploadList.textContent = "Choose PDF or DWG files up to 15 MB each. No file was retained.";
+      if (status) status.textContent = "One of the selected files is not supported or exceeds 15 MB.";
+      return;
+    }
+    if (uploadList) uploadList.textContent = files.length ? "Selected: " + files.map((file) => file.name).join(", ") : "No files selected.";
+    if (status) status.textContent = "";
+  });
+
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!validateStep(1)) { showStep(1); return; }
+    if (!validateStep(2)) return;
     const formData = new FormData(form);
+    const entries = Array.from(formData.entries()).filter(([key, value]) => key !== "Project files" && !(value instanceof File));
+    const selectedFiles = Array.from(fileInput?.files ?? []).map((file) => file.name);
     const lines = [
       "PROJECT ENQUIRY — METAL ROOF LTD", "",
-      ...Array.from(formData.entries()).map(([key, value]) => `${key}: ${String(value)}`),
-      "", "I can attach drawings or photographs to this email before sending.",
+      ...entries.map(([key, value]) => `${key}: ${String(value)}`),
+      "", selectedFiles.length ? "FILES TO ATTACH MANUALLY: " + selectedFiles.join(", ") : "No project files selected.",
+      "Please attach the listed files to this email before sending, if applicable.",
     ];
     const subject = "Project enquiry — Metal Roof Ltd";
-    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    if (status) status.textContent = "Your email draft is being opened. Review the details, attach any drawings and send it from your email application.";
+    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\\n"))}`;
+    if (status) status.textContent = "Your email draft is opening. The selected files are not attached automatically; attach them to the draft before sending.";
     window.location.href = mailto;
   });
+
+  showStep(1);
 </script>
 
 <style>
@@ -132,4 +205,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 @media(max-width:600px){.quote-section{padding:5rem 0}.quote-hero{padding:10rem 0 5rem}.quote-hero h1{font-size:clamp(3.6rem,15vw,5.8rem)}.quote-aside h2{font-size:clamp(3rem,13vw,4.7rem)}.quote-aside__details{grid-template-columns:1fr 1fr}.quote-aside__details>div:last-child{grid-column:1/-1}.form-grid{grid-template-columns:1fr;gap:1.2rem}.quote-form-heading{font-size:.52rem}.quote-form-heading span:last-child{max-width:45%;line-height:1.4}}
 @media(max-width:375px){.quote-hero h1{font-size:3.4rem}.quote-hero__contact{align-items:flex-start;flex-direction:column;gap:.5rem}}
 @media(prefers-reduced-motion:reduce){.quote-submit button{transition:none}}
+</style>
+<style>
+.quote-progress{display:grid;gap:.8rem;margin-bottom:1.6rem;color:#444;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.quote-progress__track{height:4px;background:#deded8;overflow:hidden}
+.quote-progress__track span{display:block;width:50%;height:100%;background:#111;transition:width .2s ease}
+.quote-step[hidden]{display:none}
+.quote-step{display:grid;gap:1.5rem}
+.quote-step__actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.5rem}
+.quote-step__actions--end{justify-content:flex-end}
+.quote-next,.quote-back{min-height:3.2rem;padding:.8rem 1.2rem;border:1px solid #111;background:#fff;color:#111;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.quote-next{background:#111;color:#fff}
+.quote-next span{margin-left:1rem;color:#ffd400}
+.quote-submit{flex:1;max-width:28rem}
+.quote-submit p{margin:0;color:#666;font-size:.68rem;line-height:1.65}
+.field--upload input[type=file]{min-height:3.2rem;padding:.7rem;background:#f7f6f1}
+.field__hint,.upload-list{color:#666;font-size:.68rem;line-height:1.6}
+.upload-list{font-weight:650;overflow-wrap:anywhere}
+@media(max-width:600px){.quote-step__actions{align-items:stretch;flex-direction:column-reverse}.quote-step__actions--end{flex-direction:row}.quote-submit{max-width:none}.quote-next,.quote-back{width:100%}}
+@media(prefers-reduced-motion:reduce){.quote-progress__track span{transition:none}}
 </style>
