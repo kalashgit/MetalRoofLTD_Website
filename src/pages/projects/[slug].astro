@@ -12,7 +12,7 @@ const index = projects.findIndex((item) => item.slug === project.slug);
 const previous = projects[(index - 1 + projects.length) % projects.length];
 const next = projects[(index + 1) % projects.length];
 ---
-<BaseLayout title={project.title + " | Metal Roof Ltd"} description={project.summary}>
+<BaseLayout title={project.title + " | Metal Roof Ltd"} description={project.summary} image={project.image} imageAlt={project.imageAlt}>
   <article class="project-detail">
     <header class="project-detail__hero">
       <div class="container project-detail__hero-inner">
