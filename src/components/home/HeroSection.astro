@@ -9,7 +9,7 @@ const heroImage = "/images/1323C956-D6FA-401C-AAC9-9B6317AD2D62.jpeg";
     <p class="eyebrow hero__eyebrow" data-reveal>Architectural metalwork · Kent and the South East</p>
     <h1 id="hero-title" class="display-heading hero__title" data-reveal>Architecture,<br /><em>finished in metal.</em></h1>
     <p class="hero__description" data-reveal>Architectural metal roofing and cladding for considered residential and commercial projects.</p>
-    <div class="hero__actions" data-reveal><Button href="/request-a-quote/" variant="light">Get a Project Quote</Button><a class="hero__secondary" href="/projects/">View Case Studies <span aria-hidden="true">↗</span></a></div>
+    <div class="hero__actions" data-reveal><Button href="/request-a-quote/" variant="light">Get a Project Quote</Button><a class="hero__secondary" href="/projects/">View Case Studies <svg class="icon-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
   </div>
   <div class="hero__foot container"><span>01 — ARCHITECTURAL ROOFING &amp; CLADDING</span><a href="#intro">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
 </section>
@@ -24,10 +24,10 @@ const heroImage = "/images/1323C956-D6FA-401C-AAC9-9B6317AD2D62.jpeg";
 .hero__description{max-width:31rem;margin:2rem 0 2.4rem;color:rgba(245,243,238,.82);font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75}
 .hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:2rem}
 .hero__secondary{display:inline-flex;align-items:center;gap:1.2rem;color:white;font-size:.68rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
-.hero__secondary span{font-size:1rem;transition:transform .2s ease}.hero__secondary:hover span{transform:translate(3px,-3px)}
+.hero__secondary .icon-arrow{width:1rem;height:1rem;transition:transform .2s ease}.hero__secondary:hover .icon-arrow{transform:translate(3px,-3px)}
 .hero__foot{position:absolute;right:0;bottom:1.8rem;left:0;display:flex;justify-content:space-between;color:rgba(255,255,255,.72);font-size:.55rem;letter-spacing:.16em}
 .hero__foot a span{margin-left:.7rem;color:white}
-@media(max-width:760px){.hero{min-height:100svh}.hero__image{object-position:58% center}.hero__shade{background:linear-gradient(90deg,rgba(16,21,22,.88),rgba(16,21,22,.48)),linear-gradient(0deg,rgba(16,21,22,.72),transparent 58%)}.hero__title{font-size:clamp(3.8rem,15vw,6.5rem)}.hero__content{padding-top:8rem;padding-bottom:8rem}.hero__foot{bottom:1.2rem;font-size:.48rem}}
+@media(max-width:760px){.hero{min-height:100svh}.hero__image{object-position:58% center}.hero__shade{background:linear-gradient(90deg,rgba(16,21,22,.88),rgba(16,21,22,.48)),linear-gradient(0deg,rgba(16,21,22,.72),transparent 58%)}.hero__title{font-size:clamp(3rem,12.5vw,4.8rem);letter-spacing:-.035em}.hero__content{padding-top:8rem;padding-bottom:8rem}.hero__foot{bottom:1.2rem;font-size:.48rem}}
 @media(max-width:390px){.hero__actions{align-items:flex-start;flex-direction:column;gap:1.3rem}}
-@media(prefers-reduced-motion:reduce){.hero__secondary span{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero__secondary .icon-arrow{transition:none}}
 </style>
