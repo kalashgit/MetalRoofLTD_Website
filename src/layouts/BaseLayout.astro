@@ -3,24 +3,89 @@ import SiteHeader from "../components/layout/SiteHeader.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
 import "../styles/global.css";
 interface Props { title?: string; description?: string; }
-const { title = "Metal Roof Ltd | Architectural Metal Roofing & Cladding", description = "Architectural metal roofing and cladding across Kent, Sussex, Surrey and London." } = Astro.props;
-const canonical = new URL(Astro.url.pathname, "https://metalroof.ltd.uk");
+const {
+  title = "Metal Roof Ltd | Architectural Metal Roofing & Cladding in Kent",
+  description = "Architectural metal roofing and cladding in zinc, copper, aluminium and stainless steel. Metal Roof Ltd serves Kent, Sussex, Surrey and London.",
+} = Astro.props;
+const siteUrl = "https://metalroof.ltd.uk";
+const canonical = new URL(Astro.url.pathname, siteUrl);
+const socialImage = new URL("/wp-content/uploads/2026/06/HallwoodHouse-externals-16-scaled.jpg", siteUrl);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RoofingContractor",
+      "@id": siteUrl + "/#business",
+      "name": "Metal Roof Ltd",
+      "url": siteUrl,
+      "telephone": "+44 1227 711860",
+      "email": "info@metalroof.ltd.uk",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit F & G, Goose Farm, Shalloak Road, Broad Oak",
+        "addressLocality": "Canterbury",
+        "addressRegion": "Kent",
+        "postalCode": "CT2 0PR",
+        "addressCountry": "GB"
+      },
+      "areaServed": ["Kent", "Sussex", "Surrey", "London"],
+      "knowsAbout": [
+        "Architectural metal roofing",
+        "Metal roof cladding",
+        "Zinc roofing and cladding",
+        "Copper roofing and cladding",
+        "Aluminium roofing and cladding",
+        "Stainless steel roofing and cladding",
+        "Standing seam systems",
+        "Flat-lock systems",
+        "Interlocking metal systems"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      "url": siteUrl,
+      "name": "Metal Roof Ltd",
+      "publisher": { "@id": siteUrl + "/#business" },
+      "inLanguage": "en-GB"
+    }
+  ]
+};
 ---
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0A0A0A" /><meta name="description" content={description} />
-  <link rel="canonical" href={canonical} /><meta property="og:type" content="website" />
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="description" content={description} />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate icon" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:site_name" content="Metal Roof Ltd" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:alt" content="Architectural metal cladding on a building in Chatham, from the Metal Roof Ltd portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={socialImage} />
   <title>{title}</title>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <SiteHeader /><main id="main-content"><slot /></main><SiteFooter />
+  <SiteHeader />
+  <main id="main-content"><slot /></main>
+  <SiteFooter />
   <nav class="mobile-conversion" aria-label="Quick contact">
     <a href="tel:+441227711860" aria-label="Call Metal Roof Ltd">Call</a>
-    <a href="/request-a-quote/">Request a Quote <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
+    <a href="/request-a-quote/">Request a Quote <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
   </nav>
   <script>import "../scripts/animations";</script>
   <style>
