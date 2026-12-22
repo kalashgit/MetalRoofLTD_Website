@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Privacy Notice | Metal Roof Ltd"
+  description="How Metal Roof Ltd handles information submitted through its website."
+>
+  <section class="privacy-hero">
+    <div class="container">
+      <p class="eyebrow">Website information / Privacy</p>
+      <h1 class="display-heading">Privacy<br /><em>notice.</em></h1>
+      <p>This notice explains what happens when you contact Metal Roof Ltd through this website.</p>
+    </div>
+  </section>
+  <section class="privacy-content">
+    <div class="container privacy-layout">
+      <aside><p class="eyebrow">Metal Roof Ltd</p><p>Last updated: 22 December 2026</p><a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a></aside>
+      <article>
+        <h2>Who is responsible for your information?</h2>
+        <p>Metal Roof Ltd is responsible for personal information you choose to provide through this website. You can contact the company about privacy matters at <a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a> or by telephone on <a href="tel:+441227711860">01227 711860</a>.</p>
+        <h2>What information may you provide?</h2>
+        <p>The project enquiry form asks for your name, email address, project location, project type and project description. You may also provide a company name, telephone number, preferred material and expected project timing. Please do not include sensitive personal information unless it is necessary for your enquiry.</p>
+        <h2>How is the enquiry form handled?</h2>
+        <p>The form currently prepares an email draft in your own email application. It does not submit your information to a Metal Roof Ltd server or store it in a website database. Nothing is sent to the company until you choose to send the email. Your email provider will handle the message under its own privacy terms.</p>
+        <h2>Why is the information used?</h2>
+        <p>If you send an enquiry, the information is used to review and respond to your project request, communicate with you about it and take steps you ask the company to take before entering into a contract. The company may need to retain relevant correspondence where required for legal, accounting or business record purposes.</p>
+        <h2>Website hosting and technical data</h2>
+        <p>This website is hosted using Vercel. The hosting provider may process technical information such as IP addresses, browser details and request logs to deliver, secure and maintain the website. Hosting-provider processing is subject to its own terms and privacy documentation.</p>
+        <h2>Cookies and analytics</h2>
+        <p>The website is not currently configured with advertising cookies or third-party analytics tracking. Essential technical processing by the hosting provider may still occur when you visit the site.</p>
+        <h2>Your data protection rights</h2>
+        <p>Depending on the circumstances, UK data protection law may give you rights to request access to, correction or deletion of your personal information, to restrict or object to certain processing, and to request data portability. To make a request, contact <a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a>. You can also raise a concern with the UK Information Commissioner's Office (ICO).</p>
+        <h2>Changes to this notice</h2>
+        <p>This notice may be updated when the website or the way enquiries are handled changes. The date at the top indicates when it was last reviewed.</p>
+        <p class="privacy-note"><strong>Important:</strong> This notice describes the current email-draft form workflow. If a server-side form, analytics platform, CRM or other tracking technology is introduced, this notice and the site's consent mechanisms must be reviewed before that feature goes live.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+.privacy-hero{padding:13rem 0 6rem;background:#252c2d;color:#f5f3ee}
+.privacy-hero h1{margin:2rem 0;font-size:clamp(4rem,10vw,8rem);line-height:.98}
+.privacy-hero h1 em{color:#c6bdad;font-weight:400}
+.privacy-hero>.container>p:not(.eyebrow){max-width:38rem;color:#c4c6bf;line-height:1.8}
+.privacy-content{padding:6rem 0 8rem;background:var(--color-paper);color:var(--color-ink)}
+.privacy-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:7rem;align-items:start}
+.privacy-layout aside{position:sticky;top:7rem;color:#777a73;font-size:.75rem;line-height:1.7}
+.privacy-layout aside a{color:var(--color-ink);text-decoration:underline;text-underline-offset:3px}
+.privacy-layout article{max-width:48rem}
+.privacy-layout article h2{margin:2.5rem 0 .8rem;font-family:var(--font-display);font-size:1.65rem;font-weight:500;line-height:1.2}
+.privacy-layout article h2:first-child{margin-top:0}
+.privacy-layout article p{color:#626761;font-size:.88rem;line-height:1.9}
+.privacy-layout article a{color:var(--color-ink);text-decoration:underline;text-underline-offset:3px}
+.privacy-note{margin-top:3rem;padding:1.2rem;border-left:2px solid #9a927f;background:#eeece5}
+@media(max-width:800px){.privacy-layout{grid-template-columns:1fr;gap:2.5rem}.privacy-layout aside{position:static}}
+@media(max-width:600px){.privacy-hero{padding:10rem 0 5rem}.privacy-hero h1{font-size:clamp(3.6rem,15vw,5.5rem)}.privacy-content{padding:4rem 0 5rem}}
+</style>
