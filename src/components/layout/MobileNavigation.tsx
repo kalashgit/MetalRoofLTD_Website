@@ -110,7 +110,7 @@ export default function MobileNavigation() {
         .mobile-nav__toggle{position:relative;z-index:52;display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:var(--color-accent);color:var(--color-ink);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
         .mobile-nav__toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
         .mobile-nav__arrow{width:1rem;height:1rem;flex:none;color:currentColor}
-        .mobile-nav__toggle:focus-visible,.mobile-nav__panel a:focus-visible{outline:3px solid #ffd400;outline-offset:4px}
+        .mobile-nav__toggle:focus-visible,.mobile-nav__panel a:focus-visible{outline:3px solid #111;outline-offset:3px;box-shadow:0 0 0 6px #ffd400}
         .mobile-nav__panel{position:fixed;z-index:50;inset:0;display:grid;align-content:center;padding:5.5rem var(--page-gutter) calc(5rem + env(safe-area-inset-bottom));background:var(--color-graphite);color:white}
         .mobile-nav__panel[hidden]{display:none}
         .mobile-nav__panel nav{display:grid;max-width:48rem;width:100%;margin-inline:auto}
