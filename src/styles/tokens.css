@@ -1,14 +1,25 @@
 :root {
-  color-scheme: dark;
-  --color-ink: #171a1b;
-  --color-ink-soft: #202526;
-  --color-paper: #f0eee8;
-  --color-paper-muted: #c8c8c1;
-  --color-accent: #c7a46a;
-  --color-line: rgba(240, 238, 232, 0.16);
-  --font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --container-width:  min( min(100% - 3rem, 1440px), 1440px);
+  color-scheme: light;
+  --color-ink: #202526;
+  --color-ink-soft: #2b3233;
+  --color-graphite: #171c1d;
+  --color-paper: #f1efe9;
+  --color-paper-muted: #dedbd2;
+  --color-stone: #c9c4b8;
+  --color-metal: #69716f;
+  --color-metal-light: #aeb3ae;
+  --color-accent: #b69a6b;
+  --color-line: rgba(32, 37, 38, .18);
+  --color-line-dark: rgba(241, 239, 233, .2);
+  --color-white: #ffffff;
+  --color-limestone: #f1efe9;
+  --color-iron: #343c3d;
+  --motion-fast: 180ms ease;
+  --font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --container-width: min(calc(100% - 3rem), 1440px);
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --section-space: clamp(4rem, 7vw, 7rem);
   --header-height: 5.5rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
