@@ -1,8 +1,173 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<BaseLayout title="Request a Quote | Metal Roof Ltd" description="Start a roofing or cladding project enquiry with Metal Roof Ltd.">
-<section class="page-hero"><div class="container"><p class="eyebrow">Enquiries / 05</p><h1 class="display-heading">Tell us about<br /><em>your project.</em></h1><p>The quote and tender form will collect project type, material, location, scope and optional drawings.</p><a class="contact-link" href="mailto:info@metalroof.ltd.uk">For now, contact the company directly ↗</a></div></section>
-<section class="contact-panel container"><div><p class="eyebrow">Direct contact</p><h2 class="display-heading">Start a conversation.</h2></div><div><a href="tel:+441227711860">01227 711860</a><a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a><p>Unit F &amp; G, Goose Farm,<br />Shalloak Road, Broad Oak,<br />Canterbury, Kent, CT2 0PR</p></div></section>
+<BaseLayout
+  title="Request a Quote | Metal Roof Ltd"
+  description="Tell Metal Roof Ltd about your architectural metal roofing or cladding project in Kent and the South East."
+>
+  <section class="quote-hero">
+    <div class="container">
+      <p class="eyebrow">Project enquiries / 05</p>
+      <h1 class="display-heading">Tell us about<br /><em>your project.</em></h1>
+      <p>Share the outline of your project and the team can review the scope, location and material requirements.</p>
+      <div class="quote-hero__contact"><span>Prefer to speak directly?</span><a href="tel:+441227711860">01227 711860 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="container quote-layout">
+      <aside class="quote-aside">
+        <p class="eyebrow">Start a conversation</p>
+        <h2 class="display-heading">A few details<br /><em>to get started.</em></h2>
+        <p>Use the form to outline the project. It will prepare an email addressed to Metal Roof Ltd for you to review and send from your own email application.</p>
+        <div class="quote-aside__details">
+          <div><span>Telephone</span><a href="tel:+441227711860">01227 711860</a></div>
+          <div><span>Email</span><a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a></div>
+          <div><span>Address</span><p>Unit F &amp; G, Goose Farm,<br />Shalloak Road, Broad Oak,<br />Canterbury, Kent, CT2 0PR</p></div>
+        </div>
+      </aside>
+
+      <div class="quote-form-wrap">
+        <div class="quote-form-heading"><span>01 — PROJECT DETAILS</span><span>All fields marked * are required</span></div>
+        <form id="project-enquiry" class="quote-form">
+          <div class="form-grid">
+            <label class="field"><span>Project type *</span>
+              <select name="Project type" required>
+                <option value="" selected disabled>Select project type</option>
+                <option>New build</option>
+                <option>Refurbishment / renovation</option>
+                <option>Roof replacement</option>
+                <option>Roofing and cladding</option>
+                <option>Commercial / industrial</option>
+                <option>Other / not sure yet</option>
+              </select>
+            </label>
+            <label class="field"><span>Material of interest</span>
+              <select name="Material">
+                <option value="Not yet decided" selected>Not yet decided</option>
+                <option value="Zinc">Zinc</option>
+                <option value="Copper">Copper</option>
+                <option value="Aluminium">Aluminium</option>
+                <option value="Stainless steel">Stainless steel</option>
+                <option value="Open to recommendation">Open to recommendation</option>
+              </select>
+            </label>
+            <label class="field"><span>Project location / postcode *</span><input name="Project location" type="text" autocomplete="postal-code" placeholder="Town, county or postcode" required /></label>
+            <label class="field"><span>Expected project timing</span>
+              <select name="Project timing">
+                <option value="Not confirmed" selected>Not confirmed</option>
+                <option>As soon as possible</option>
+                <option>Within 3 months</option>
+                <option>3–6 months</option>
+                <option>6–12 months</option>
+                <option>12+ months</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>Project scope *</span><textarea name="Project scope" rows="5" placeholder="Tell us about the building, roof or façade area, approximate scale, current stage and what you need help with." required></textarea></label>
+
+          <div class="quote-form-heading quote-form-heading--contact"><span>02 — YOUR CONTACT DETAILS</span></div>
+          <div class="form-grid">
+            <label class="field"><span>Your name *</span><input name="Name" type="text" autocomplete="name" placeholder="Full name" required /></label>
+            <label class="field"><span>Company</span><input name="Company" type="text" autocomplete="organization" placeholder="Company name (optional)" /></label>
+            <label class="field"><span>Email address *</span><input name="Reply email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
+            <label class="field"><span>Telephone</span><input name="Telephone" type="tel" autocomplete="tel" placeholder="Contact number (optional)" /></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="Permission to reply" value="Yes" required /><span>I agree that Metal Roof Ltd may use these details to respond to this project enquiry. *</span></label>
+          <div class="quote-submit">
+            <button type="submit">Prepare project enquiry <span aria-hidden="true">↗</span></button>
+            <p>Your email application will open with the details filled in. You can review the message and attach drawings or photographs before sending.</p>
+          </div>
+          <p class="form-fallback">If your email application does not open, send your enquiry to <a href="mailto:info@metalroof.ltd.uk">info@metalroof.ltd.uk</a>.</p>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
-<style>.page-hero{padding:13rem 0 8rem;background:#252c2d;color:#f5f3ee}.page-hero h1{margin:2rem 0;font-size:clamp(4rem,10vw,9rem)}.page-hero h1 em{color:#b8b2a5}.page-hero p:not(.eyebrow){max-width:35rem;color:#c4c6bf;line-height:1.8}.contact-link{display:inline-block;margin-top:1.5rem;color:#e5dfd1;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}.contact-panel{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding-block:7rem}.contact-panel h2{font-size:clamp(3rem,6vw,5.5rem)}.contact-panel>div:last-child{display:grid;align-content:center;gap:1rem}.contact-panel>div:last-child>a{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.6rem)}.contact-panel p{color:#666b67;line-height:1.7}@media(max-width:650px){.contact-panel{grid-template-columns:1fr}}</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#project-enquiry");
+  const status = document.querySelector<HTMLElement>("#form-status");
+  const materialSelect = form?.elements.namedItem("Material");
+
+  if (form && materialSelect instanceof HTMLSelectElement) {
+    const requestedMaterial = new URLSearchParams(window.location.search).get("material");
+    const materialOptions: Record<string, string> = {
+      zinc: "Zinc",
+      copper: "Copper",
+      aluminium: "Aluminium",
+      "stainless-steel": "Stainless steel",
+    };
+    const selectedMaterial = requestedMaterial ? materialOptions[requestedMaterial] : undefined;
+    if (selectedMaterial) materialSelect.value = selectedMaterial;
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    const lines = [
+      "PROJECT ENQUIRY — METAL ROOF LTD",
+      "",
+      ...Array.from(formData.entries()).map(([key, value]) => `${key}: ${String(value)}`),
+      "",
+      "I can attach drawings or photographs to this email before sending.",
+    ];
+    const subject = "Project enquiry — Metal Roof Ltd";
+    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+
+    if (status) {
+      status.textContent = "Your email draft is being opened. Review the details, attach any drawings and send it from your email application.";
+    }
+    window.location.href = mailto;
+  });
+</script>
+
+<style>
+.quote-hero{padding:13rem 0 6rem;background:#252c2d;color:#f5f3ee}
+.quote-hero h1{margin:2rem 0;font-size:clamp(4rem,10vw,9rem);line-height:.98}
+.quote-hero h1 em,.quote-aside h2 em{color:#c6bdad;font-weight:400}
+.quote-hero>.container>p:not(.eyebrow){max-width:36rem;color:#c4c6bf;line-height:1.8}
+.quote-hero__contact{display:flex;align-items:center;gap:1.5rem;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2);max-width:35rem}
+.quote-hero__contact>span{color:#b9bbb5;font-size:.7rem}
+.quote-hero__contact>a{font-family:var(--font-display);font-size:1.3rem}
+.quote-section{padding:7rem 0;background:var(--color-paper);color:var(--color-ink)}
+.quote-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:7rem;align-items:start}
+.quote-aside{position:sticky;top:7rem}
+.quote-aside>.eyebrow{color:#77776f}
+.quote-aside h2{margin:1.5rem 0;font-size:clamp(3rem,5vw,5.5rem);line-height:1}
+.quote-aside>p:not(.eyebrow){max-width:25rem;color:#666b66;font-size:.88rem;line-height:1.85}
+.quote-aside__details{display:grid;gap:1.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #d1d0c8}
+.quote-aside__details>div{display:grid;gap:.3rem}
+.quote-aside__details span{color:#77776f;font-size:.58rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.quote-aside__details a{font-size:.92rem}
+.quote-aside__details p{margin:0;color:#666b66;font-size:.82rem;line-height:1.7}
+.quote-form-wrap{min-width:0}
+.quote-form-heading{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #c9c8c0;color:#666b66;font-size:.58rem;font-weight:700;letter-spacing:.12em}
+.quote-form-heading span:last-child{font-weight:400;letter-spacing:0;text-align:right}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.quote-form{display:grid;gap:1.5rem}
+.field{display:grid;gap:.6rem;min-width:0}
+.field>span{color:#424744;font-size:.7rem;font-weight:650}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #cfcec7;border-radius:0;padding:.9rem 1rem;background:#f7f6f1;color:#202526;font-size:.82rem;outline-offset:3px}
+.field input,.field select{min-height:3.2rem}
+.field textarea{min-height:9rem;resize:vertical;line-height:1.7}
+.field input::placeholder,.field textarea::placeholder{color:#969790}
+.field select:invalid{color:#85867f}
+.quote-form-heading--contact{margin-top:1rem}
+.consent{display:flex;align-items:flex-start;gap:.75rem;color:#656a65;font-size:.72rem;line-height:1.6}
+.consent input{width:1rem;height:1rem;flex-shrink:0;margin:.15rem 0 0;accent-color:#252c2d}
+.quote-submit{display:grid;gap:.8rem;margin-top:.3rem}
+.quote-submit button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:4rem;padding:1rem 1.2rem;border:0;background:#252c2d;color:#fff;text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s ease}
+.quote-submit button:hover{background:#454e4b}
+.quote-submit button span{font-size:1rem}
+.quote-submit p,.form-fallback{margin:0;color:#777a73;font-size:.7rem;line-height:1.7}
+.form-fallback a{color:#252c2d;text-decoration:underline;text-underline-offset:3px}
+.form-status{min-height:1.2rem;margin:0;color:#4f6257;font-size:.75rem}
+@media(max-width:900px){.quote-layout{grid-template-columns:1fr;gap:3.5rem}.quote-aside{position:static}.quote-aside__details{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.quote-aside__details p{font-size:.72rem}}
+@media(max-width:600px){.quote-section{padding:5rem 0}.quote-hero{padding:10rem 0 5rem}.quote-hero h1{font-size:clamp(3.6rem,15vw,5.8rem)}.quote-aside h2{font-size:clamp(3rem,13vw,4.7rem)}.quote-aside__details{grid-template-columns:1fr 1fr}.quote-aside__details>div:last-child{grid-column:1/-1}.form-grid{grid-template-columns:1fr;gap:1.2rem}.quote-form-heading{font-size:.52rem}.quote-form-heading span:last-child{max-width:45%;line-height:1.4}}
+@media(max-width:375px){.quote-hero h1{font-size:3.4rem}.quote-hero__contact{align-items:flex-start;flex-direction:column;gap:.5rem}}
+@media(prefers-reduced-motion:reduce){.quote-submit button{transition:none}}
+</style>
