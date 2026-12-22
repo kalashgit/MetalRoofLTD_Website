@@ -1,11 +1,9 @@
 ---
 import Button from "../ui/Button.astro";
+const heroImage = "https://raw.githubusercontent.com/kalashgit/MetalRoofLTD_Website/83fe05dec733681ec5e412f08685676e0d5bd990/1323C956-D6FA-401C-AAC9-9B6317AD2D62.jpeg";
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__art" aria-hidden="true">
-    <div class="hero__architecture"><div class="hero__roof"></div><div class="hero__facade"></div><div class="hero__glass"></div><div class="hero__seam hero__seam--one"></div><div class="hero__seam hero__seam--two"></div><div class="hero__seam hero__seam--three"></div><div class="hero__seam hero__seam--four"></div></div>
-    <div class="hero__art-caption">MATERIAL · FORM · DETAIL</div>
-  </div>
+  <img class="hero__image" src={heroImage} alt="Standing-seam metal roof with matching vertical metal cladding on a contemporary building" fetchpriority="high" decoding="async" />
   <div class="hero__shade"></div>
   <div class="container hero__content">
     <p class="eyebrow hero__eyebrow" data-reveal>Architectural metalwork · Kent and the South East</p>
@@ -17,25 +15,19 @@ import Button from "../ui/Button.astro";
 </section>
 <style>
 .hero{position:relative;display:flex;min-height:max(720px,100svh);align-items:center;overflow:hidden;background:#202627;color:#f5f3ee;isolation:isolate}
-.hero__art{position:absolute;z-index:-2;inset:0;overflow:hidden;background:radial-gradient(ellipse at 75% 42%,#59615f 0%,#343b3c 35%,#202627 75%)}
-.hero__architecture{position:absolute;top:12%;right:-4%;width:min(66vw,940px);height:78%;transform:perspective(1200px) rotateY(-17deg) rotateZ(-2deg);transform-origin:center}
-.hero__roof{position:absolute;top:5%;left:9%;width:86%;height:43%;clip-path:polygon(0 42%,42% 0,100% 20%,100% 100%,0 100%);background:linear-gradient(145deg,#8c918a,#4c5553 60%,#333b3b);border:1px solid rgba(255,255,255,.18)}
-.hero__facade{position:absolute;right:0;bottom:0;width:86%;height:62%;background:linear-gradient(100deg,#343b3b,#626965 55%,#343b3b)}
-.hero__glass{position:absolute;right:12%;bottom:8%;width:33%;height:42%;border:1px solid rgba(230,232,224,.65);background:linear-gradient(135deg,rgba(180,197,194,.36),rgba(17,24,26,.42));box-shadow:inset 0 0 0 8px rgba(20,25,26,.24)}
-.hero__seam{position:absolute;z-index:2;width:1px;background:rgba(235,235,226,.38)}
-.hero__seam--one{top:15%;left:34%;height:36%}.hero__seam--two{top:12%;left:48%;height:39%}.hero__seam--three{top:9%;left:62%;height:42%}.hero__seam--four{top:7%;left:76%;height:43%}
-.hero__art-caption{position:absolute;right:var(--page-gutter);bottom:13%;color:rgba(255,255,255,.55);font-size:.55rem;letter-spacing:.2em;writing-mode:vertical-rl}
-.hero__shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(16,21,22,.94) 0%,rgba(16,21,22,.78) 38%,rgba(16,21,22,.1) 100%),linear-gradient(0deg,rgba(16,21,22,.52),transparent 30%)}
+.hero__image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.72) brightness(.78);transform:scale(1.015)}
+.hero__shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(16,21,22,.88) 0%,rgba(16,21,22,.69) 40%,rgba(16,21,22,.12) 100%),linear-gradient(0deg,rgba(16,21,22,.55),transparent 35%)}
 .hero__content{position:relative;z-index:2;padding-top:8rem;padding-bottom:8rem}
-.hero__eyebrow{margin:0 0 2rem;color:#c2b9a9}
+.hero__eyebrow{margin:0 0 2rem;color:#d0c8b9}
 .hero__title{max-width:900px;margin:0;font-size:clamp(4.2rem,9.3vw,9.5rem)}
-.hero__title em{color:#c7c0b3;font-weight:400}
-.hero__description{max-width:31rem;margin:2rem 0 2.4rem;color:rgba(245,243,238,.76);font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75}
+.hero__title em{color:#d2cabc;font-weight:400}
+.hero__description{max-width:31rem;margin:2rem 0 2.4rem;color:rgba(245,243,238,.82);font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75}
 .hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:2rem}
 .hero__secondary{display:inline-flex;align-items:center;gap:1.2rem;color:white;font-size:.68rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
 .hero__secondary span{font-size:1rem;transition:transform .2s ease}.hero__secondary:hover span{transform:translate(3px,-3px)}
-.hero__foot{position:absolute;right:0;bottom:1.8rem;left:0;display:flex;justify-content:space-between;color:rgba(255,255,255,.56);font-size:.55rem;letter-spacing:.16em}
+.hero__foot{position:absolute;right:0;bottom:1.8rem;left:0;display:flex;justify-content:space-between;color:rgba(255,255,255,.72);font-size:.55rem;letter-spacing:.16em}
 .hero__foot a span{margin-left:.7rem;color:white}
-@media(max-width:760px){.hero{min-height:100svh}.hero__architecture{top:28%;right:-50%;width:120vw;height:58%;opacity:.72}.hero__shade{background:linear-gradient(90deg,rgba(16,21,22,.9),rgba(16,21,22,.46)),linear-gradient(0deg,rgba(16,21,22,.68),transparent 55%)}.hero__title{font-size:clamp(3.8rem,15vw,6.5rem)}.hero__content{padding-top:8rem;padding-bottom:8rem}.hero__foot{bottom:1.2rem;font-size:.48rem}.hero__art-caption{display:none}}
+@media(max-width:760px){.hero{min-height:100svh}.hero__image{object-position:58% center}.hero__shade{background:linear-gradient(90deg,rgba(16,21,22,.88),rgba(16,21,22,.48)),linear-gradient(0deg,rgba(16,21,22,.72),transparent 58%)}.hero__title{font-size:clamp(3.8rem,15vw,6.5rem)}.hero__content{padding-top:8rem;padding-bottom:8rem}.hero__foot{bottom:1.2rem;font-size:.48rem}}
 @media(max-width:390px){.hero__actions{align-items:flex-start;flex-direction:column;gap:1.3rem}}
+@media(prefers-reduced-motion:reduce){.hero__secondary span{transition:none}}
 </style>
