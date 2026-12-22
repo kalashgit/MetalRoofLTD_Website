@@ -2,14 +2,31 @@
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
 import "../styles/global.css";
-interface Props { title?: string; description?: string; image?: string; imageAlt?: string; }
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
 const {
   title = "Metal Roof Ltd | Architectural Metal Roofing & Cladding in Kent",
   description = "Architectural metal roofing and cladding in zinc, copper, aluminium and stainless steel. Metal Roof Ltd serves Kent, Sussex, Surrey and London.",
+  image,
+  imageAlt,
 } = Astro.props;
+
 const siteUrl = "https://metalroof.ltd.uk";
 const canonical = new URL(Astro.url.pathname, siteUrl);
-const socialImage = new URL(image ?? "/wp-content/uploads/2026/06/HallwoodHouse-externals-16-scaled.jpg", siteUrl);\nconst socialImageAlt = imageAlt ?? "Architectural metal cladding on a building in Chatham, from the Metal Roof Ltd portfolio";
+const socialImage = new URL(
+  image ?? "/wp-content/uploads/2026/06/HallwoodHouse-externals-16-scaled.jpg",
+  siteUrl,
+);
+const socialImageAlt =
+  imageAlt ??
+  "Architectural metal cladding on a building in Chatham, from the Metal Roof Ltd portfolio";
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -72,7 +89,8 @@ const structuredData = {
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={socialImage} />
-  <meta property="og:image:alt" content={socialImageAlt} />\n  <meta name="twitter:image:alt" content={socialImageAlt} />
+  <meta property="og:image:alt" content={socialImageAlt} />
+  <meta name="twitter:image:alt" content={socialImageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
