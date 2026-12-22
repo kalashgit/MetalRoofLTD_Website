@@ -2,7 +2,7 @@ export interface MetalRoofProject {
   slug: string;
   title: string;
   location: string;
-  category: "Zinc" | "Aluminium" | "Cladding";
+  category: "Zinc" | "Copper" | "Aluminium" | "Cladding";
   material: string;
   image: string;
   imageAlt: string;
