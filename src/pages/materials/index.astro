@@ -118,7 +118,7 @@ const systems = [
         <p class="eyebrow">02 / Form &amp; installation</p>
         <h2 class="display-heading">The system<br /><em>sets the rhythm.</em></h2>
         <p>Panel format and joint design influence how a metal surface reads across the building. The system is selected to suit the geometry, design intent and technical requirements.</p>
-        <a href="/projects/" class="text-link">See project imagery <span aria-hidden="true">↗</span></a>
+        <a href="/projects/" class="text-link">See project imagery <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
       </div>
       <div class="system-list">
         {systems.map((system) => (
@@ -141,14 +141,14 @@ const systems = [
       <h2 class="display-heading">Good detailing<br />starts <em>with a conversation.</em></h2>
       <div class="selection-section__bottom">
         <p>Share the building type, location, design intent and any available drawings. We can discuss the appropriate material and system for the scope of work.</p>
-        <a href="/request-a-quote/" class="selection-cta">Discuss your project <span aria-hidden="true">↗</span></a>
+        <a href="/request-a-quote/" class="selection-cta">Discuss your project <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-.materials-hero{position:relative;display:flex;min-height: min(820px, 94svh);align-items:flex-end;overflow:hidden;background:#252c2d;color:#f5f3ee;isolation:isolate}
+.materials-hero{position:relative;display:flex;min-height: min(820px, 94svh);align-items:flex-end;overflow:hidden;background:var(--color-ink-soft);color:#f5f3ee;isolation:isolate}
 .materials-hero__image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(.64) saturate(.72)}
 .materials-hero__overlay{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(18,23,24,.88),rgba(18,23,24,.34) 76%),linear-gradient(0deg,rgba(18,23,24,.7),transparent 60%)}
 .materials-hero__content{padding-top:13rem;padding-bottom:8rem}
@@ -179,11 +179,11 @@ const systems = [
 .material-card__heading{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .material-card__heading h3{margin:0;font-size:clamp(2rem,4vw,3.8rem);font-weight:400}
 .material-card__heading>a{display:grid;width:2.5rem;height:2.5rem;place-items:center;border:1px solid #c8c7c0;border-radius:50%;font-size:1rem;transition:background .2s,color .2s}
-.material-card__heading>a:hover{background:#252c2d;color:white}.material-card__heading .icon-arrow{width:1rem;height:1rem}
+.material-card__heading>a:hover{background:var(--color-ink-soft);color:white}.material-card__heading .icon-arrow{width:1rem;height:1rem}
 .material-card__body>p{max-width:34rem;color:#666b66;font-size:.88rem;line-height:1.8}
 .material-card__note{display:block;margin-top:1.2rem;color:#7a7a72;font-size:.58rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
 .material-disclaimer{margin:3rem 0 0;color:#7a7a72;font-size:.68rem;line-height:1.6}
-.systems-section{padding:8rem 0;background:#252c2d;color:#f5f3ee}
+.systems-section{padding:8rem 0;background:var(--color-ink-soft);color:#f5f3ee}
 .systems-section__layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:7rem}
 .systems-section__intro{position:sticky;top:7rem;align-self:start}
 .systems-section__intro>p:not(.eyebrow){max-width:27rem;margin:2rem 0;color:#c0c2bc;font-size:.9rem;line-height:1.85}
@@ -194,7 +194,7 @@ const systems = [
 .system-item h3{margin:0;font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.7rem);font-weight:400}
 .system-item p{max-width:37rem;margin:.9rem 0;color:#c0c2bc;font-size:.88rem;line-height:1.8}
 .system-item__tags{color:#c6bdad;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase}
-.selection-section{padding:7rem 0;background:#777e79;color:#fff}
+.selection-section{padding:7rem 0;background:var(--color-metal);color:#fff}
 .selection-section h2{margin:1.5rem 0 3rem;font-size:clamp(3.5rem,7vw,7rem)}
 .selection-section__bottom{display:flex;justify-content:space-between;align-items:end;gap:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.35)}
 .selection-section__bottom>p{max-width:33rem;margin:0;color:rgba(255,255,255,.82);font-size:.9rem;line-height:1.8}
