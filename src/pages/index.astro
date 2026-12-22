@@ -39,7 +39,7 @@ const featured = [
         <div class="section-heading__side"><p>Selected projects published by Metal Roof Ltd. Each project card opens a dedicated project page based on the company's published portfolio.</p><a class="text-link" href="/projects/">Explore the portfolio <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="project-preview-grid">
-        {featured.map((project, index) => <a class="preview-card" href={project.href} target="_blank" rel="noopener noreferrer">
+        {featured.map((project, index) => <a class="preview-card" href={project.href}>
           <div class="preview-card__image"><img src={project.image} alt={project.alt} loading="lazy" decoding="async" /><span>0{index + 1}</span></div>
           <div class="preview-card__caption"><div><h3>{project.title}</h3><p>{project.place} · {project.material}</p></div><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></div>
         </a>)}
