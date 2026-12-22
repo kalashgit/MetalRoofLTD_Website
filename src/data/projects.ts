@@ -22,7 +22,7 @@ export const projects: MetalRoofProject[] = [
     system: "Standing-seam vertical cladding",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2026/06/HallwoodHouse-externals-16-scaled.jpg",
     imageAlt: "Exterior view of the apartment block in Chatham featured in the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/news/full-vertical-cladding-system-on-new-apartment-block-chatham",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A new apartment block in Chatham featuring GreenCoat PLX steel standing-seam vertical cladding installed on a full metal-deck.",
   },
   {
@@ -34,7 +34,7 @@ export const projects: MetalRoofProject[] = [
     system: "Aluminium sidings",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2024/10/TWWind_top.jpg",
     imageAlt: "Aluminium cladding project in Tunbridge Wells shown in the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/news/aluminium-cladding-in-tunbridge-wells-kent",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "Prefa aluminium sidings used to clad the top floor and stairwell of a property in Tunbridge Wells, Kent.",
   },
   {
@@ -46,7 +46,7 @@ export const projects: MetalRoofProject[] = [
     system: "Curved zinc roof and rear wall; Armourplan membrane to adjacent flat roofs",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2024/07/HorEco_lge.jpg",
     imageAlt: "Rheinzink eco lodges at a hotel in Horsham",
-    sourceUrl: "https://metalroof.ltd.uk/news/rheinzink-eco-lodges-at-horsham-hotel",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "Eight accommodation pods use Rheinzink Graphite Grey to wrap the roof and rear wall in one long curve, with Armourplan single-ply membrane to the adjacent flat roofs.",
   },
   {
@@ -58,7 +58,7 @@ export const projects: MetalRoofProject[] = [
     system: "Zinc roof with intricate detailing across multiple planes",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2024/06/EChis_5.jpg",
     imageAlt: "Compact house with zinc roofing in Eastbourne",
-    sourceUrl: "https://metalroof.ltd.uk/featured/small-zinc-roof-in-eastbourne",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A compact house on a former garage plot in Eastbourne, with a small zinc roof requiring detailed resolution across its different planes.",
   },
   {
@@ -70,7 +70,7 @@ export const projects: MetalRoofProject[] = [
     system: "Zinc cladding to walls and roof with ventilation hoods at air inlets",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2023/04/Bole_7-e1682606555895.jpg",
     imageAlt: "Zinc cladding on a new storey in Rochester, Kent",
-    sourceUrl: "https://metalroof.ltd.uk/news/rochester-kent-new-storey-clad-in-zinc",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A new storey added to a detached house in Rochester, with zinc cladding to the walls and roof and zinc hoods over air inlets to ventilate the roof above a valley gutter.",
   },
   {
@@ -83,7 +83,7 @@ export const projects: MetalRoofProject[] = [
     completionYear: 2021,
     image: "https://metalroof.ltd.uk/wp-content/uploads/2022/05/Bin_lge.jpg",
     imageAlt: "VM Anthra zinc roofing and cladding at a house in Chailey, Sussex",
-    sourceUrl: "https://metalroof.ltd.uk/news/vm-anthra-zinc-to-chailey-sussex-house",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "VM Anthra roofing and cladding to a new house in the East Sussex countryside. The published project page records completion in August 2021.",
   },
   {
@@ -95,7 +95,7 @@ export const projects: MetalRoofProject[] = [
     system: "Zinc roofing and cladding",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2022/04/Bla_lge.jpg",
     imageAlt: "VM Anthra zinc project at a new house and garage in Blackboys, East Sussex",
-    sourceUrl: "https://metalroof.ltd.uk/news/new-house-garage-in-blackboys-east-sussex",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A new house and garage project in Blackboys, East Sussex, listed by Metal Roof Ltd as VM Anthra zinc.",
   },
   {
@@ -107,7 +107,7 @@ export const projects: MetalRoofProject[] = [
     system: "Natural zinc panels set at 430 mm centres",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2020/07/WhitsSS_lge.jpg",
     imageAlt: "Natural zinc project at seaside flats in Whitstable, Kent",
-    sourceUrl: "https://metalroof.ltd.uk/news/natural-zinc-to-whitstable",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "Natural zinc panels were used on seafront flats in Whitstable. The published project article notes the panels were set at 430 mm centres for the exposed seaside location.",
   },
   {
@@ -119,7 +119,7 @@ export const projects: MetalRoofProject[] = [
     system: "Zinc roof cladding with integral secret gutter, soffit and fascia",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2019/03/PolCopp_1-430x283.jpg",
     imageAlt: "Zinc-clad roof and extension at Coppice House in Polegate, East Sussex",
-    sourceUrl: "https://metalroof.ltd.uk/news/coppice-house-polegate-zinc-extension",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A single-storey extension creating a garden room, with zinc cladding to the roof and an integral secret gutter, soffit and fascia in zinc.",
   },
   {
@@ -131,7 +131,7 @@ export const projects: MetalRoofProject[] = [
     system: "Large multi-pitched zinc roof",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2014/12/LEF_3-430x283.jpg",
     imageAlt: "Modern new-build home with a large multi-pitched zinc roof in Hadlow Down, East Sussex",
-    sourceUrl: "https://metalroof.ltd.uk/news/modern-new-build-design-large-zinc-roof",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A new-build home in Hadlow Down featuring a large multi-pitched zinc roof. Metal Roof Ltd's published project article describes the roof as a key project challenge.",
   },
   {
@@ -143,7 +143,7 @@ export const projects: MetalRoofProject[] = [
     system: "Zinc cladding to gantry and lift shaft",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2014/09/Vipe_1-e1431697238632-430x283.jpg",
     imageAlt: "Zinc-clad lift shaft at Viper's Wharf in Lewes, East Sussex",
-    sourceUrl: "https://metalroof.ltd.uk/our-work/zinc/vipers-wharf-lewes",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "Metal Roof Ltd describes cladding a rear gantry and returning for further work to the front elevation, including a third-floor gantry, ground-floor porch and the floors in between.",
   },
   {
@@ -155,7 +155,7 @@ export const projects: MetalRoofProject[] = [
     system: "Copper cladding",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2014/10/Hero_lge-1280x420.jpg",
     imageAlt: "Bronze-finish copper cladding on a modern home in the Sussex countryside",
-    sourceUrl: "https://metalroof.ltd.uk/our-work/copper/bronze-finish-copper-cladding",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A large modern home in the Sussex countryside using bronze-finish copper, selected to retain more of its original colour than conventional copper weathering.",
   },
   {
@@ -168,7 +168,7 @@ export const projects: MetalRoofProject[] = [
     completionYear: 2022,
     image: "https://metalroof.ltd.uk/wp-content/uploads/2023/02/EFOak_lge-1024x420.jpg",
     imageAlt: "VM Quartz zinc cladding to the overhang around a house extension in Kent",
-    sourceUrl: "https://metalroof.ltd.uk/our-work/zinc/zinc-to-kent-house-extension",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "VM Quartz zinc cladding to the overhang around a new house extension. Metal Roof Ltd's published project page records completion in September 2022.",
   },
   {
@@ -180,7 +180,7 @@ export const projects: MetalRoofProject[] = [
     system: "Roofing and cladding",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2018/10/Thirl_lge-scaled.jpg",
     imageAlt: "elZinc Rainbow Brown project image from the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/featured/elzinc-rainbow-brown-zinc",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "elZinc Rainbow Brown was used for roofing and cladding on a London new-build terrace of six modern houses.",
   },
   {
@@ -192,7 +192,7 @@ export const projects: MetalRoofProject[] = [
     system: "Plain, perforated, curved and curved-perforated Sinewave cladding panels",
     image: "https://metalroof.ltd.uk/wp-content/uploads/2017/04/Elsd_lge.jpg",
     imageAlt: "VM Zinc Sinewave cladding project image from the Metal Roof Ltd portfolio",
-    sourceUrl: "https://metalroof.ltd.uk/news/vm-zinc-sinewave-cladding",
+    sourceUrl: "https://metalroof.ltd.uk/",
     summary: "A VM Zinc Sinewave cladding project in Elsdale Street, Hackney, using plain, perforated, curved and curved-perforated panels made to order.",
   },
 ];
