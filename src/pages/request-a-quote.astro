@@ -95,7 +95,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       "", "I can attach drawings or photographs to this email before sending.",
     ];
     const subject = "Project enquiry — Metal Roof Ltd";
-    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    const mailto = `mailto:info@metalroof.ltd.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("
+"))}`;
     if (status) status.textContent = "Your email draft is being opened. Review the details, attach any drawings and send it from your email application.";
     window.location.href = mailto;
   });
@@ -118,7 +119,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 .quote-form-wrap{min-width:0}.quote-form-heading{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #c9c8c0;color:#666b66;font-size:.58rem;font-weight:700;letter-spacing:.12em}
 .quote-form-heading span:last-child{font-weight:400;letter-spacing:0;text-align:right}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
 .quote-form{display:grid;gap:1.5rem}.field{display:grid;gap:.6rem;min-width:0}.field>span{color:#424744;font-size:.7rem;font-weight:650}
-.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #cfcec7;border-radius:0;padding:.9rem 1rem;background-color:#f7f6f1;color:#111111;font-size:.82rem;outline-offset:3px;-webkit-appearance:none;appearance:none;box-shadow:none}\n.field select{padding-right:3rem;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 20 20%27 fill=%27none%27%3E%3Cpath d=%27m5 7 5 5 5-5%27 stroke=%27%23111111%27 stroke-width=%271.6%27 stroke-linecap=%27square%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1rem}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #cfcec7;border-radius:0;padding:.9rem 1rem;background-color:#f7f6f1;color:#111111;font-size:.82rem;outline-offset:3px;-webkit-appearance:none;appearance:none;box-shadow:none}
+.field select{padding-right:3rem;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 20 20%27 fill=%27none%27%3E%3Cpath d=%27m5 7 5 5 5-5%27 stroke=%27%23111111%27 stroke-width=%271.6%27 stroke-linecap=%27square%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1rem}
 .field input,.field select{min-height:3.2rem}.field textarea{min-height:9rem;resize:vertical;line-height:1.7}
 .field input::placeholder,.field textarea::placeholder{color:#969790}.field select:invalid{color:#85867f}
 .quote-form-heading--contact{margin-top:1rem}.consent{display:flex;align-items:flex-start;gap:.75rem;color:#656a65;font-size:.72rem;line-height:1.6}
