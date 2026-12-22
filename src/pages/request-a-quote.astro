@@ -158,6 +158,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
+    const visibleStep = steps.find((section) => !section.hidden);
+    if (visibleStep?.dataset.formStep === "1") {
+      if (validateStep(1)) showStep(2);
+      return;
+    }
     if (!validateStep(1)) { showStep(1); return; }
     if (!validateStep(2)) return;
     const formData = new FormData(form);
