@@ -1,31 +1,22 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const projects = [
-  { image: "https://metalroof.ltd.uk/wp-content/uploads/2026/06/HallwoodHouse-externals-16-scaled.jpg", alt: "Vertical metal cladding on an apartment block in Chatham", title: "Full vertical cladding system on new apartment block", place: "Chatham", category: "Cladding", material: "Cladding", href: "https://metalroof.ltd.uk/news/full-vertical-cladding-system-on-new-apartment-block-chatham" },
-  { image: "https://metalroof.ltd.uk/wp-content/uploads/2024/10/TWWind_top.jpg", alt: "Aluminium cladding on a building in Tunbridge Wells", title: "Aluminium cladding", place: "Tunbridge Wells, Kent", category: "Aluminium", material: "Aluminium", href: "https://metalroof.ltd.uk/news/aluminium-cladding-in-tunbridge-wells-kent" },
-  { image: "https://metalroof.ltd.uk/wp-content/uploads/2024/07/HorEco_lge.jpg", alt: "Rheinzink eco lodges at a hotel in Horsham", title: "Rheinzink Eco Lodges at Horsham hotel", place: "Horsham", category: "Zinc", material: "Rheinzink", href: "https://metalroof.ltd.uk/news/rheinzink-eco-lodges-at-horsham-hotel" },
-  { image: "https://metalroof.ltd.uk/wp-content/uploads/2024/06/EChis_5.jpg", alt: "Zinc roof on a compact house in Eastbourne", title: "Zinc roof on compact house", place: "Eastbourne", category: "Zinc", material: "Zinc", href: "https://metalroof.ltd.uk/featured/small-zinc-roof-in-eastbourne" },
-  { image: "https://metalroof.ltd.uk/wp-content/uploads/2023/04/Bole_7-e1682606555895.jpg", alt: "Zinc cladding on a new storey in Rochester, Kent", title: "New storey clad in zinc", place: "Rochester, Kent", category: "Zinc", material: "Zinc", href: "https://metalroof.ltd.uk/news/rochester-kent-new-storey-clad-in-zinc" },
-  { image: "https://metalroof.ltd.uk/wp-content/uploads/2014/10/Hero_lge-1280x420.jpg", alt: "Bronze-finish copper cladding on a modern home in the Sussex countryside", title: "Bronze finish copper cladding", place: "Sussex countryside", category: "Copper", material: "Bronze-finish copper", href: "https://metalroof.ltd.uk/our-work/copper/bronze-finish-copper-cladding" },
-  { image: "https://metalroof.ltd.uk/wp-content/uploads/2022/05/Bin_lge.jpg", alt: "VM Anthra zinc roofing and cladding at a house in Chailey, Sussex", title: "VM Anthra zinc to house", place: "Chailey, Sussex", category: "Zinc", material: "VM Anthra zinc", href: "https://metalroof.ltd.uk/news/vm-anthra-zinc-to-chailey-sussex-house" },
-];
+import { projects } from "../../data/projects";
 ---
 <BaseLayout title="Projects | Metal Roof Ltd" description="Selected architectural metal roofing and cladding projects published by Metal Roof Ltd across Kent and the South East.">
   <section class="page-hero"><div class="container"><p class="eyebrow">Portfolio / 01</p><h1 class="display-heading">Work that<br /><em>speaks for itself.</em></h1><p>Selected roofing and cladding projects from the Metal Roof Ltd portfolio.</p></div></section>
   <section class="portfolio section-pad"><div class="container">
-    <div class="portfolio__intro"><p class="eyebrow">Selected company projects</p><p>Project titles, locations and imagery are taken from the company’s published portfolio. Select a project to view its original entry.</p></div>
+    <div class="portfolio__intro"><p class="eyebrow">Selected company projects</p><p>Project titles, locations and photography are taken from the company’s published portfolio. Open a project to see its details and the original source entry.</p></div>
     <div class="portfolio__filters" role="group" aria-label="Filter projects by material or scope">
-      <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="is-active" data-filter="all" aria-pressed="true">All <span>{projects.length}</span></button>
       <button type="button" data-filter="Zinc" aria-pressed="false">Zinc</button>
-      <button type="button" data-filter="Copper" aria-pressed="false">Copper</button>
       <button type="button" data-filter="Aluminium" aria-pressed="false">Aluminium</button>
       <button type="button" data-filter="Cladding" aria-pressed="false">Cladding</button>
     </div>
     <div class="portfolio__grid" id="project-grid">
       {projects.map((project,index)=><article class="project-card" data-category={project.category}>
-        <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={"View original project: "+project.title}>
-          <div class="project-card__image-wrap"><img src={project.image} alt={project.alt} loading="lazy" decoding="async" /><span class="project-card__index">0{index+1}</span></div>
-          <div class="project-card__caption"><div><p class="project-card__place">{project.place}</p><h2>{project.title}</h2><p class="project-card__material">{project.material}</p></div><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></div>
+        <a href={"/projects/"+project.slug+"/"} aria-label={"View project: "+project.title}>
+          <div class="project-card__image-wrap"><img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" /><span class="project-card__index">{String(index+1).padStart(2,"0")}</span></div>
+          <div class="project-card__caption"><div><p class="project-card__place">{project.location}</p><h2>{project.title}</h2><p class="project-card__material">{project.material}</p></div><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></div>
         </a>
       </article>)}
     </div>
@@ -56,13 +47,12 @@ const projects = [
 .portfolio__intro .eyebrow{color:#555;font-weight:800}
 .portfolio__intro>p:last-child{max-width:35rem;margin:0;color:#444;font-size:.92rem;line-height:1.8}
 .portfolio__filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 2.5rem}
-.portfolio__filters button{min-height:2.8rem;padding:.65rem 1rem;border:1px solid #999;background:#fff;color:#111;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.portfolio__filters button{display:inline-flex;align-items:center;gap:.6rem;min-height:2.8rem;padding:.65rem 1rem;border:1px solid #999;background:#fff;color:#111;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.portfolio__filters button span{color:#777;font-size:.58rem}
 .portfolio__filters button.is-active,.portfolio__filters button:hover{border-color:#111;background:#111;color:#fff}
 .portfolio__filters button:focus-visible{outline:3px solid #8a7200;outline-offset:3px}
 .portfolio__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 1.4rem}
-.project-card{min-width:0;margin:0}
-.project-card[hidden]{display:none}
-.project-card a{display:block}
+.project-card{min-width:0;margin:0}.project-card[hidden]{display:none}.project-card a{display:block}
 .project-card__image-wrap{position:relative;overflow:hidden;background:#e7e7e7;aspect-ratio:1.25}
 .project-card__image-wrap img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .project-card:hover .project-card__image-wrap img{transform:scale(1.035)}
@@ -71,12 +61,10 @@ const projects = [
 .project-card__caption h2{margin:.3rem 0;font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,2rem);font-weight:800;line-height:1.15}
 .project-card__caption svg{width:1.1rem;height:1.1rem;flex:none;fill:none;stroke:#111;stroke-width:1.6}
 .project-card__place,.project-card__material{margin:0;color:#555;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.project-card__material{color:#111}
-.portfolio__empty{padding:2rem 0;color:#444}
+.project-card__material{color:#111}.portfolio__empty{padding:2rem 0;color:#444}
 .portfolio-cta{padding:6rem 0;background:var(--color-accent);color:#111}
 .portfolio-cta__inner{display:flex;align-items:end;justify-content:space-between;gap:3rem}
-.portfolio-cta h2{margin:1.5rem 0 0;font-size:clamp(3rem,6vw,6rem)}
-.portfolio-cta h2 em{color:#333}
+.portfolio-cta h2{margin:1.5rem 0 0;font-size:clamp(3rem,6vw,6rem)}.portfolio-cta h2 em{color:#333}
 .portfolio-cta__link{display:inline-flex;gap:1.5rem;align-items:center;padding:1rem 0;border-bottom:2px solid #111;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 @media(max-width:760px){.portfolio__intro,.portfolio-cta__inner{flex-direction:column;align-items:flex-start;gap:1.5rem}.portfolio__grid{gap:2.5rem 1rem}.project-card__caption h2{font-size:1.35rem}}
 @media(max-width:480px){.portfolio__grid{grid-template-columns:1fr}.page-hero{padding:10rem 0 5rem}.portfolio__filters{gap:.4rem}.portfolio__filters button{flex:1 1 auto;padding-inline:.7rem}}
