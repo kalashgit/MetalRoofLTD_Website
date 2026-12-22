@@ -24,15 +24,16 @@ const links = [
   </div>
 </header>
 <style>
-.site-header{position:absolute;z-index:40;inset:0 0 auto;color:white;border-bottom:1px solid rgba(255,255,255,.17)}
-.site-header__inner{min-height:6rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.wordmark{display:grid;gap:.3rem;flex-shrink:0}
-.wordmark__main{font-size:1.22rem;font-weight:750;letter-spacing:.09em;line-height:1}
-.wordmark__main span{font-weight:350}
-.wordmark__sub{color:rgba(255,255,255,.62);font-size:.48rem;letter-spacing:.18em}
-.desktop-nav{display:flex;align-items:center;gap:clamp(1.2rem,2.7vw,2.8rem);margin-left:auto}
-.desktop-nav a{color:rgba(255,255,255,.78);font-size:.66rem;letter-spacing:.06em;transition:color .2s ease}
+.site-header{position:absolute;z-index:40;inset:0 0 auto;color:white;border-bottom:1px solid rgba(255,255,255,.2)}
+.site-header__inner{min-height:var(--header-height);display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.wordmark{display:grid;gap:.28rem;flex-shrink:0}
+.wordmark__main{font-family:var(--font-display);font-size:1.18rem;font-weight:800;letter-spacing:.07em;line-height:1}
+.wordmark__main span{font-weight:400}
+.wordmark__sub{color:rgba(255,255,255,.76);font-size:.47rem;letter-spacing:.16em}
+.desktop-nav{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.4rem);margin-left:auto}
+.desktop-nav a{color:rgba(255,255,255,.88);font-size:.68rem;font-weight:600;letter-spacing:.025em;transition:color .2s ease}
 .desktop-nav a:hover{color:white}
 .site-header__actions{display:flex;align-items:center;gap:1rem}
-@media(max-width:760px){.site-header__inner{min-height:5rem}.desktop-nav,.site-header__actions>:global(.button){display:none}}
+@media(max-width:900px){.site-header__inner{gap:1rem}.desktop-nav{gap:1rem}.desktop-nav a{font-size:.62rem}}
+@media(max-width:760px){.site-header__inner{min-height:4.75rem}.desktop-nav,.site-header__actions>:global(.button){display:none}}
 </style>
