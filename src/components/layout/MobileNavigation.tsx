@@ -39,16 +39,16 @@ export default function MobileNavigation() {
       </div>
       <style>{`
         .mobile-nav{display:none}
-        .mobile-nav__toggle{position:relative;z-index:52;display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(255,255,255,.48);background:rgba(23,28,29,.28);color:white;cursor:pointer}
+        .mobile-nav__toggle{position:relative;z-index:52;display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:var(--color-accent);color:var(--color-ink);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
         .mobile-nav__toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
         .mobile-nav__arrow{width:1rem;height:1rem;flex:none;color:currentColor}
         .mobile-nav__toggle:focus-visible,.mobile-nav__panel a:focus-visible{outline:3px solid #ffd400;outline-offset:4px}
         .mobile-nav__panel{position:fixed;z-index:50;inset:0;display:grid;align-content:center;padding:5.5rem var(--page-gutter) calc(5rem + env(safe-area-inset-bottom));background:var(--color-graphite);color:white}
         .mobile-nav__panel[hidden]{display:none}
         .mobile-nav__panel nav{display:grid;max-width:48rem;width:100%;margin-inline:auto}
-        .mobile-nav__panel nav>a{display:grid;grid-template-columns:2.5rem 1fr auto;align-items:center;min-height:4.5rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.2);font-family:var(--font-display);font-size:clamp(1.7rem,7vw,3rem);font-weight:500;letter-spacing:-.04em}
+        .mobile-nav__panel nav>a{display:grid;grid-template-columns:2.5rem 1fr auto;align-items:center;min-height:4.5rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.2);font-family:var(--font-display);font-size:clamp(1.7rem,7vw,3rem);font-weight:800;letter-spacing:-.055em}
         .mobile-nav__number{color:#c8c2b5;font-family:var(--font-body);font-size:.65rem;letter-spacing:.1em}
-        .mobile-nav__panel nav>.mobile-nav__quote{margin-top:1.5rem;padding:1.1rem 1.2rem;border:1px solid var(--color-paper);background:var(--color-accent);color:var(--color-ink);font-family:var(--font-body);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+        .mobile-nav__panel nav>.mobile-nav__quote{margin-top:1.5rem;padding:1.1rem 1.4rem;border:1px solid var(--color-accent);border-radius:999px;background:var(--color-accent);color:var(--color-ink);font-family:var(--font-body);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
         @media(max-width:760px){.mobile-nav{display:block}}
       `}</style>
     </div>
