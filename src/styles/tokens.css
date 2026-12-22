@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --color-ink: #171a1b;
+  --color-ink-soft: #202526;
+  --color-paper: #f0eee8;
+  --color-paper-muted: #c8c8c1;
+  --color-accent: #c7a46a;
+  --color-line: rgba(240, 238, 232, 0.16);
+  --font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --container-width:  min( min(100% - 3rem, 1440px), 1440px);
+  --header-height: 5.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
