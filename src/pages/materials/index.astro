@@ -100,7 +100,7 @@ const systems = [
             <div class="material-card__body">
               <div class="material-card__heading">
                 <h3 class="display-heading">{material.name}</h3>
-                <a href={"/request-a-quote/?material=" + material.id} aria-label={"Enquire about " + material.name}>↗</a>
+                <a href={"/request-a-quote/?material=" + material.id} aria-label={"Enquire about " + material.name}><svg class="icon-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.6"/></svg></a>
               </div>
               <p>{material.description}</p>
               <span class="material-card__note">{material.note}</span>
@@ -179,7 +179,7 @@ const systems = [
 .material-card__heading{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .material-card__heading h3{margin:0;font-size:clamp(2rem,4vw,3.8rem);font-weight:400}
 .material-card__heading>a{display:grid;width:2.5rem;height:2.5rem;place-items:center;border:1px solid #c8c7c0;border-radius:50%;font-size:1rem;transition:background .2s,color .2s}
-.material-card__heading>a:hover{background:#252c2d;color:white}
+.material-card__heading>a:hover{background:#252c2d;color:white}.material-card__heading .icon-arrow{width:1rem;height:1rem}
 .material-card__body>p{max-width:34rem;color:#666b66;font-size:.88rem;line-height:1.8}
 .material-card__note{display:block;margin-top:1.2rem;color:#7a7a72;font-size:.58rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
 .material-disclaimer{margin:3rem 0 0;color:#7a7a72;font-size:.68rem;line-height:1.6}
